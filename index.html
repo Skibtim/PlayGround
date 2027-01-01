@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>HOSHI DREAM — клик-идол: зажги свою звезду</title>
-  <meta name="description" content="Клик-игра с аниме-идолом Хоси: выступай, прокачивай шоу и открывай новые образы каждые 10 уровней, решая очень лёгкий пазл.">
+  <meta name="description" content="Клик-игра с аниме-идолами: выступай, прокачивай шоу, открывай новые образы и пять разных звёзд сцены каждые 10 уровней, решая очень лёгкий пазл.">
   <meta name="theme-color" content="#100724">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -51,7 +51,7 @@
         <button class="pill-btn" id="galleryBtn" type="button" aria-label="Открыть гардероб образов">
           <svg class="icon"><use href="#i-gallery"/></svg>
           <span class="pill-label">Образы</span>
-          <b id="galleryCount">1/7</b>
+          <b id="galleryCount">1/11</b>
         </button>
       </div>
     </header>
@@ -59,13 +59,13 @@
     <!-- ───────────── Game layout ───────────── -->
     <main class="layout">
       <!-- Stage / portrait -->
-      <section class="stage-col" aria-label="Сцена Хоси">
+      <section class="stage-col" aria-label="Сцена идола">
         <div class="stage-aura" aria-hidden="true"></div>
         <div class="orbit orbit-1" aria-hidden="true"></div>
         <div class="orbit orbit-2" aria-hidden="true"></div>
         <div class="portrait-card" id="portraitCard" role="button" tabindex="0" aria-label="Хоси на сцене. Нажми, чтобы выступить и получить сияние">
           <div class="portrait-imgs" id="portraitImgs">
-            <img class="portrait-img is-active" id="portraitA" src="assets/looks/look-1.webp" alt="Хоси в дебютном бело-розовом платье на цветущей сакуровой сцене" draggable="false">
+            <img class="portrait-img is-active" id="portraitA" src="assets/looks/look-1.webp" alt="Хоси в бело-розовом дебютном корсете с мини-юбкой на цветущей сакуровой сцене" draggable="false">
             <img class="portrait-img" id="portraitB" alt="" aria-hidden="true" draggable="false">
           </div>
           <div class="portrait-shade" aria-hidden="true"></div>
@@ -74,14 +74,18 @@
           <div class="card-top">
             <span class="look-badge">
               <svg class="icon"><use href="#i-spark"/></svg>
-              <span>Образ</span> <b id="lookNumber">01</b><i>/ 07</i>
+              <span>Образ</span> <b id="lookNumber">01</b><i id="lookTotal">/ 11</i>
             </span>
             <div class="card-chips">
               <span class="combo-chip" id="comboChip" hidden>Серия <b id="comboChipVal">×1.0</b></span>
               <span class="tap-hint" id="tapHint">
                 <svg class="icon"><use href="#i-tap"/></svg>
-                <span>Нажми на Хоси</span>
+                <span id="tapHintText">Нажми на Хоси</span>
               </span>
+              <button class="inspect-btn" id="inspectBtn" type="button" aria-label="Рассмотреть идола в полный рост">
+                <svg class="icon"><use href="#i-expand"/></svg>
+                <span>Весь рост</span>
+              </button>
             </div>
           </div>
 
@@ -89,9 +93,9 @@
             <div class="look-copy">
               <span class="look-kicker" id="lookKicker">Дебют</span>
               <h1 class="look-name" id="lookName">Первый луч</h1>
-              <p class="look-desc" id="lookDesc">Белоснежное платье, сакура и первый выход на сцену — с этой песни всё началось.</p>
+              <p class="look-desc" id="lookDesc">Белоснежный корсет, воздушная мини-юбка и сакура — первый выход на сцену, с которого всё началось.</p>
             </div>
-            <span class="card-stamp" aria-hidden="true">HOSHI<br><i>✦</i></span>
+            <span class="card-stamp" aria-hidden="true"><span id="cardStamp">HOSHI</span><br><i>✦</i></span>
           </div>
         </div>
       </section>
@@ -104,7 +108,7 @@
             <div class="level-line">
               <span class="level-word">Уровень</span>
               <strong id="levelNum">1</strong>
-              <span class="level-max">/ 60</span>
+              <span class="level-max" id="levelMax">/ 100</span>
             </div>
           </div>
           <div class="income-chip" title="Автоаплодисменты приносят это количество сияния каждую секунду">
@@ -186,7 +190,7 @@
             <h2>Путь к звёздам</h2>
             <span class="section-aside hide-sm">новый образ каждые 10 уровней</span>
           </div>
-          <div class="timeline" id="timeline" aria-label="Образы Хоси"><!-- built by app.js --></div>
+          <div class="timeline" id="timeline" aria-label="Образы звёзд"><!-- built by app.js --></div>
         </div>
       </section>
     </main>
@@ -217,7 +221,7 @@
         <div class="puzzle-copy-col">
           <span class="eyebrow" id="puzzleEyebrow">ЛЁГКИЙ ПАЗЛ · 2 × 2</span>
           <h2 id="puzzleTitle">Собери новый образ</h2>
-          <p class="puzzle-lead" id="puzzleLead">Хоси уже примеряет новый образ. Две детали картинки перепутаны — поменяй их местами!</p>
+          <p class="puzzle-lead" id="puzzleLead">Звезда уже примеряет новый образ. Две детали картинки перепутаны — поменяй их местами!</p>
 
           <div class="look-teaser">
             <span class="teaser-icon"><svg class="icon"><use href="#i-spark"/></svg></span>
@@ -248,7 +252,7 @@
         <div class="reveal-art">
           <div class="reveal-glow" aria-hidden="true"></div>
           <img id="revealImg" src="" alt="">
-          <span class="reveal-stamp" id="revealStamp">Образ 02 / 07</span>
+          <span class="reveal-stamp" id="revealStamp">Образ 02 / 11</span>
         </div>
         <div class="reveal-copy">
           <span class="eyebrow" id="revealEyebrow">ПАЗЛ СОБРАН · УРОВЕНЬ 10</span>
@@ -262,8 +266,38 @@
           <button class="btn primary btn-wide" id="revealBtn" type="button">
             На сцену <svg class="icon"><use href="#i-arrow"/></svg>
           </button>
-          <p class="reveal-note" id="revealNote">Хоси уже примеряет новый наряд!</p>
+          <p class="reveal-note" id="revealNote">Новый наряд уже ждёт на сцене!</p>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────── Full-body look viewer ───────────── -->
+  <div class="modal-backdrop look-backdrop" id="lookModal" hidden>
+    <div class="modal-card look-viewer" role="dialog" aria-modal="true" aria-labelledby="viewerName">
+      <button class="modal-x" id="lookCloseBtn" type="button" aria-label="Закрыть просмотр образа">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+      <div class="viewer-art-wrap">
+        <div class="viewer-art">
+          <div class="viewer-glow" aria-hidden="true"></div>
+          <img id="lookViewerImg" src="assets/looks/look-1.webp" alt="Хоси в дебютном образе в полный рост">
+          <span class="viewer-char-pill" id="viewerCharPill">Хоси</span>
+          <button class="viewer-nav prev" id="lookPrevBtn" type="button" aria-label="Предыдущий открытый образ">‹</button>
+          <button class="viewer-nav next" id="lookNextBtn" type="button" aria-label="Следующий открытый образ">›</button>
+        </div>
+      </div>
+      <div class="viewer-copy">
+        <span class="eyebrow" id="viewerEyebrow">ОБРАЗ 01 / 11 · ХОСИ</span>
+        <span class="viewer-kicker" id="viewerKicker">Дебют</span>
+        <h2 id="viewerName">Первый луч</h2>
+        <p id="viewerDesc">Белоснежный корсет, воздушная мини-юбка и сакура — первый выход на сцену, с которого всё началось.</p>
+        <div class="viewer-chips">
+          <span class="reward-chip soft" id="viewerRoleChip">Главная звезда</span>
+          <span class="reward-chip soft" id="viewerLevelChip">Уровень 1</span>
+        </div>
+        <button class="btn primary btn-wide" id="viewerApplyBtn" type="button" disabled>Уже на сцене</button>
+        <p class="viewer-hint" id="viewerHint">Листай стрелками или клавишами ← →, чтобы рассмотреть другие открытые образы.</p>
       </div>
     </div>
   </div>
@@ -276,10 +310,10 @@
       </button>
       <div class="gallery-head">
         <div>
-          <span class="eyebrow">ГАРДЕРОБ ЗВЕЗДЫ</span>
-          <h2 id="galleryTitle">Образы Хоси</h2>
+          <span class="eyebrow">ГАРДЕРОБ ЗВЁЗД</span>
+          <h2 id="galleryTitle">Звёздная коллекция</h2>
         </div>
-        <p id="gallerySub">Открыто 1 из 7 образов. Новый образ — на каждом десятом уровне!</p>
+        <p id="gallerySub">Открыто 1 из 11 образов. Новый образ — на каждом десятом уровне!</p>
       </div>
       <div class="gallery-grid" id="galleryGrid"><!-- built by app.js --></div>
       <div class="gallery-foot">
@@ -304,7 +338,7 @@
           <span class="how-num">01</span>
           <div class="how-icon"><svg class="icon"><use href="#i-mic"/></svg></div>
           <h3>Выступай</h3>
-          <p>Нажимай на Хоси или кнопку «Выступить!». Каждый клик приносит <b>сияние</b>, а быстрые клики усиливают серию.</p>
+          <p>Нажимай на идола или кнопку «Выступить!». Каждый клик приносит <b>сияние</b>, а быстрые клики усиливают серию.</p>
         </div>
         <div class="how-step">
           <span class="how-num">02</span>
@@ -316,11 +350,11 @@
           <span class="how-num">03</span>
           <div class="how-icon"><svg class="icon"><use href="#i-puzzle"/></svg></div>
           <h3>Открывай образы</h3>
-          <p>На каждом 10-м уровне Хоси готовит новый образ. Собери <b>очень лёгкий пазл 2×2</b> — и получишь его навсегда вместе с бонусом <b>+25%</b>.</p>
+          <p>На каждом 10-м уровне новый образ или новая звезда. Собери <b>очень лёгкий пазл 2×2</b> — и получишь образ навсегда вместе с бонусом <b>+25%</b>.</p>
         </div>
       </div>
       <div class="how-foot">
-        <span class="how-tip"><kbd>Пробел</kbd> тоже вызывает Хоси на сцену. Всего образов семь, финал — на 60 уровне.</span>
+        <span class="how-tip"><kbd>Пробел</kbd> тоже вызывает идола на сцену. Нажми «Весь рост» на сцене, чтобы рассмотреть персонажа целиком. Всего 11 образов и 5 идолов, финал — на 100 уровне.</span>
         <button class="btn primary" id="howOkBtn" type="button">Всё ясно!</button>
       </div>
     </div>
@@ -345,6 +379,7 @@
       <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9.2 11.5V5.7a1.8 1.8 0 0 1 3.6 0v4.6l.2-.1a1.7 1.7 0 0 1 3.2.9v.4a1.7 1.7 0 0 1 3 1.1v2.8c0 3.4-2.4 5.8-5.8 5.8h-1.7c-2 0-3.4-.7-4.5-2.3l-3-4.3a1.7 1.7 0 0 1 2.6-2.1l1.4 1.5" fill="currentColor"/><path d="M8.3 8.3a4.4 4.4 0 0 1 1.3-3.1M5.2 6.2a7.7 7.7 0 0 1 2.3-4.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
       <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M4 4h7v3.2a1.8 1.8 0 1 0 3.6 0V4H20v7h-3.2a1.8 1.8 0 1 0 0 3.6H20V20h-7v-3.2a1.8 1.8 0 1 0-3.6 0V20H4v-6.4h3.2a1.8 1.8 0 1 0 0-3.6H4V4z" fill="currentColor"/></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.4 4.4L19 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
