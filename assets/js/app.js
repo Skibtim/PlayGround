@@ -6,8 +6,12 @@
 
   const SAVE_KEY = 'hoshi-dream-save-v2';
   const MAX_LEVEL = 100;
-  const TOTAL_LOOKS = 11;
-  const ALL_STARS = 'Хоси, Мидзуки, Кагуя, Хината и Асука';
+  const LEGACY_LOOK_COUNT = 11;
+  const NEW_CHAR_COUNT = 5;
+  const LOOKS_PER_NEW_CHAR = 6;
+  const TOTAL_LOOKS = LEGACY_LOOK_COUNT + NEW_CHAR_COUNT * LOOKS_PER_NEW_CHAR;
+  const TOTAL_CHARS = 10;
+  const ALL_STARS = 'Хоси, Мидзуки, Кагуя, Хината, Асука, Юмэ, Рэй, Коко, Сэцу и Нодзоми';
   const FEVER_MS = 8000;
   const FEVER_MULT = 3;
   const FEVER_NEED = 100;
@@ -96,6 +100,99 @@
       particle: 'fire', sparks: ['#ffb347', '#ff5a36', '#ffe08a', '#ff8a3d', '#fff3c4'],
     },
   ];
+
+  /* ───────────── New stars: five characters, six looks each ───────────── */
+  const LEGACY_CHAR_DEFS = [
+    { id: 'hoshi', name: 'Хоси', role: 'Главная звезда', isNew: false, unlockLevel: 1, looks: [0, 1, 2, 3, 4, 5, 6] },
+    { id: 'mizuki', name: 'Мидзуки', role: 'Ледяная сирена', isNew: false, unlockLevel: 70, looks: [7] },
+    { id: 'kaguya', name: 'Кагуя', role: 'Полуночная королева', isNew: false, unlockLevel: 80, looks: [8] },
+    { id: 'hinata', name: 'Хината', role: 'Солнечная комета', isNew: false, unlockLevel: 90, looks: [9] },
+    { id: 'asuka', name: 'Асука', role: 'Королева сцены', isNew: false, unlockLevel: 100, looks: [10] },
+  ];
+  const NEW_CHARACTER_DEFS = [
+    {
+      id: 'yume', name: 'Юмэ', role: 'Лунная мечтательница', isNew: true, unlockLevel: 20,
+      looks: [
+        { name: 'Сонная луна', kicker: 'Дебют', desc: 'Ночное платье принцессы звёзд с полумесяцем, шёлковыми рукавами и серебряными сапожками — первый сон Юмэ на сцене.', img: 'assets/looks/look-12.webp', alt: 'Юмэ с длинными волнистыми лавандовыми волосами в сине-сиреневом звёздном платье с полумесяцем на фоне лунных облаков, в полный рост', particle: 'stars', sparks: ['#b9a4ff', '#ffc6e8', '#fff1b8', '#8f7bff', '#ffffff'] },
+        { name: 'Зефирное облако', kicker: 'Облачный образ', desc: 'Пышное платье из розового зефира и мятных облаков с облачной шляпкой — сладкая грёза наяву.', img: 'assets/looks/look-13.webp', alt: 'Юмэ в пышном розово-мятном облачном платье среди огромных облаков и сладостей, в полный рост', particle: 'dream', sparks: ['#ffc6e8', '#b8ffe8', '#fff6d8', '#ffb4d9', '#ffffff'] },
+        { name: 'Звёздный цирк', kicker: 'Цирковой образ', desc: 'Фиолетовый фрак укротительницы звёзд, золотые пуговицы и цилиндр с сияющими звёздами — представление начинается!', img: 'assets/looks/look-14.webp', alt: 'Юмэ в фиолетовом цирковом фраке и цилиндре со звёздами под куполом звёздного цирка, в полный рост', particle: 'stars', sparks: ['#d6a3ff', '#ffd37e', '#ff9dcd', '#fff1b8', '#ffffff'] },
+        { name: 'Чайная роза', kicker: 'Кафе-образ', desc: 'Лавандовое платье с кремовым фартуком и чайной чашкой в руке — уютное кафе среди розовых роз.', img: 'assets/looks/look-15.webp', alt: 'Юмэ в лавандовом платье с кремовым фартуком в розовом кафе с чайным сервизом, в полный рост', particle: 'dream', sparks: ['#d9b8ff', '#ffe5c4', '#ffb7d6', '#fff7e8', '#f7a8ff'] },
+        { name: 'Космическая колыбельная', kicker: 'Космический образ', desc: 'Переливающееся сиренево-серебряное платье с созвездиями и ореолом из звёзд — колыбельная целой галактики.', img: 'assets/looks/look-16.webp', alt: 'Юмэ в серебристо-сиреневом космическом платье с созвездиями среди планет и туманности, в полный рост', particle: 'stars', sparks: ['#c7b8ff', '#a8d8ff', '#ffc6f0', '#fff3c4', '#ffffff'] },
+        { name: 'Королева грёз', kicker: 'Гранд-образ', desc: 'Величественное платье королевы снов в глубоком фиолете и золоте, корона-полумесяц и шлейф из звёздной пыли.', img: 'assets/looks/look-17.webp', alt: 'Юмэ в величественном фиолетово-золотом платье королевы грёз с короной-полумесяцем во дворце из облаков, в полный рост', particle: 'stars', sparks: ['#c59bff', '#ffe39a', '#ffb3e6', '#8c6bff', '#ffffff'] },
+      ],
+    },
+    {
+      id: 'rei', name: 'Рэй', role: 'Неоновая ведьма', isNew: true, unlockLevel: 40,
+      looks: [
+        { name: 'Кибер-старт', kicker: 'Дебют', desc: 'Неоново-бирюзовая куртка, тёмные шорты и гарнитура с подсветкой — Рэй выходит на ночную улицу будущего.', img: 'assets/looks/look-18.webp', alt: 'Рэй с коротким серебристым бобом и неоново-бирюзовой курткой на футуристической улице ночью, в полный рост', particle: 'neon', sparks: ['#5af0ff', '#ff5fe4', '#a58bff', '#ffffff', '#49b8ff'] },
+        { name: 'Неоновая ведьма', kicker: 'Кибер-образ', desc: 'Чёрно-фиолетовое платье кибер-ведьмы, шляпа с рунами и голографический плащ, светящийся в неоне.', img: 'assets/looks/look-19.webp', alt: 'Рэй в чёрно-фиолетовом платье кибер-ведьмы со светящейся шляпой на неоновой крыше, в полный рост', particle: 'neon', sparks: ['#b06bff', '#5af0ff', '#ff5fe4', '#fff1b8', '#ffffff'] },
+        { name: 'Гонщица', kicker: 'Скоростной образ', desc: 'Бело-синий гоночный комбинезон с оранжевыми акцентами, очки на лбу и светящийся мотоцикл позади.', img: 'assets/looks/look-20.webp', alt: 'Рэй в бело-синем гоночном комбинезоне на ночной трассе со светящимся мотоциклом, в полный рост', particle: 'neon', sparks: ['#5ad8ff', '#ff9a3d', '#ffffff', '#ff5f8a', '#a58bff'] },
+        { name: 'Пиксельная дива', kicker: 'Аркадный образ', desc: 'Яркое платье в стиле 8-битной игры с пиксельными аксессуарами и огромными наушниками-геймпадом.', img: 'assets/looks/look-21.webp', alt: 'Рэй в ярком бирюзово-пурпурном пиксельном наряде в мире ретро-аркады, в полный рост', particle: 'neon', sparks: ['#5af0ff', '#ff5fe4', '#ffe45c', '#a58bff', '#ffffff'] },
+        { name: 'Стальной ангел', kicker: 'Боевой образ', desc: 'Белая меха-броня с бирюзовыми энергетическими крыльями и светящимся клинком — ангел стального неба.', img: 'assets/looks/look-22.webp', alt: 'Рэй в белой меха-броне с бирюзовыми энергетическими крыльями в футуристическом ангаре, в полный рост', particle: 'snow', sparks: ['#bff4ff', '#5af0ff', '#ffffff', '#c7b8ff', '#7fd8ff'] },
+        { name: 'Хакер звёзд', kicker: 'Гранд-образ', desc: 'Алый техно-плащ с неоново-зелёными схемами, визор и трон из голографических экранов вокруг звёздного ядра.', img: 'assets/looks/look-23.webp', alt: 'Рэй в красно-чёрном техно-плаще с неоново-зелёными схемами перед звёздным ядром и экранами, в полный рост', particle: 'neon', sparks: ['#5cff9d', '#ff3d6e', '#5af0ff', '#b06bff', '#ffffff'] },
+      ],
+    },
+    {
+      id: 'koko', name: 'Коко', role: 'Солнечная художница', isNew: true, unlockLevel: 60,
+      looks: [
+        { name: 'Солнечная палитра', kicker: 'Дебют', desc: 'Жёлтый комбинезон в брызгах краски, бирюзовая бандана и кисть в руке — мастерская Коко полна красок.', img: 'assets/looks/look-24.webp', alt: 'Коко с тёмной кожей и коралловыми афро-пучками в жёлтом комбинезоне с краской в художественной мастерской, в полный рост', particle: 'solar', sparks: ['#ffb347', '#3ce8c8', '#ffe45c', '#ff7a3d', '#ffffff'] },
+        { name: 'Бит-стрит', kicker: 'Хип-хоп образ', desc: 'Коралловая куртка-варёнка, жёлтые карго, золотые цепи и кепка — ритм улиц задаёт сама Коко.', img: 'assets/looks/look-25.webp', alt: 'Коко в коралловой куртке, жёлтых карго и кепке на городской танцевальной площади, в полный рост', particle: 'solar', sparks: ['#ff7a5c', '#ffd23d', '#3ce8c8', '#ffffff', '#ffb347'] },
+        { name: 'Тропический пляж', kicker: 'Пляжный образ', desc: 'Бирюзовое парео, венок из цветов и солнечные очки — Коко танцует на берегу бирюзового моря.', img: 'assets/looks/look-26.webp', alt: 'Коко в бирюзовом пляжном наряде и венке из цветов на тропическом пляже у моря, в полный рост', particle: 'bubbles', sparks: ['#3ce8c8', '#ffd23d', '#ff8a5c', '#b8fff2', '#ffffff'] },
+        { name: 'Карнавальная королева', kicker: 'Карнавальный образ', desc: 'Оранжево-жёлтые перья, бирюзовые камни и сверкающий головной убор — зажигательный карнавал в ночи.', img: 'assets/looks/look-27.webp', alt: 'Коко в оранжево-жёлтом карнавальном костюме с огромными перьями на ночном параде, в полный рост', particle: 'fire', sparks: ['#ffb347', '#ff7a3d', '#3ce8c8', '#ffe45c', '#ffffff'] },
+        { name: 'Летний фестиваль', kicker: 'Фестивальный образ', desc: 'Оранжево-бирюзовое юката с подсолнухами, веер и бумажные фонарики летнего праздника.', img: 'assets/looks/look-28.webp', alt: 'Коко в оранжево-бирюзовом юката с подсолнухами на летнем фестивале с фонариками, в полный рост', particle: 'fire', sparks: ['#ff9a3d', '#3ce8c8', '#ffe45c', '#ff6b5c', '#ffffff'] },
+        { name: 'Королева карнавала', kicker: 'Гранд-образ', desc: 'Золотое платье солнечной королевы с бирюзовыми лентами, огромным солнечным нимбом и развевающимся плащом.', img: 'assets/looks/look-29.webp', alt: 'Коко в золотом платье солнечной королевы с бирюзовыми лентами и солнечным нимбом над облаками, в полный рост', particle: 'gold', sparks: ['#ffd45c', '#3ce8c8', '#ff9a3d', '#fff3c4', '#ffffff'] },
+      ],
+    },
+    {
+      id: 'setsu', name: 'Сэцу', role: 'Лесная жрица', isNew: true, unlockLevel: 80,
+      looks: [
+        { name: 'Лесная жрица', kicker: 'Дебют', desc: 'Бело-зелёное одеяние жрицы с золотыми листьями, посохом и широкими рукавами среди древних деревьев.', img: 'assets/looks/look-30.webp', alt: 'Сэцу с длинными тёмно-зелёными волосами в бело-зелёном одеянии жрицы с посохом в древнем лесу, в полный рост', particle: 'leaves', sparks: ['#7dffb0', '#ffe39a', '#3fd18a', '#c8ffd9', '#ffffff'] },
+        { name: 'Осенний самурай', kicker: 'Боевой образ', desc: 'Ало-золотые доспехи самурая, тёмно-зелёный плащ и катана на фоне багряных клёнов.', img: 'assets/looks/look-31.webp', alt: 'Сэцу в ало-золотых доспехах самурая с катаной на фоне осенних клёнов, в полный рост', particle: 'leaves', sparks: ['#ff8a5c', '#ffd37e', '#e0446b', '#7dffb0', '#ffffff'] },
+        { name: 'Лунный чай', kicker: 'Ночной образ', desc: 'Тёмно-бирюзовое кимоно с серебряным узором луны и волн, чайный набор и бамбуковый сад под полной луной.', img: 'assets/looks/look-32.webp', alt: 'Сэцу в тёмно-бирюзовом кимоно с лунным узором в бамбуковом саду под полной луной, в полный рост', particle: 'stars', sparks: ['#8fe6d8', '#d4dcff', '#bff4ff', '#ffe8c4', '#ffffff'] },
+        { name: 'Ведьма леса', kicker: 'Магический образ', desc: 'Изумрудная мантия ведьмы, корона из ветвей, светящиеся грибы и хрустальный посох в сумеречном лесу.', img: 'assets/looks/look-33.webp', alt: 'Сэцу в изумрудной мантии лесной ведьмы с короной из ветвей и светящимися грибами, в полный рост', particle: 'gold', sparks: ['#6cff9d', '#b06bff', '#ffe39a', '#3fd18a', '#ffffff'] },
+        { name: 'Гроза', kicker: 'Штормовой образ', desc: 'Индиго-серебряное платье с узорами молний и развевающиеся зелёные волосы на вершине грозовой горы.', img: 'assets/looks/look-34.webp', alt: 'Сэцу в индиго-серебряном платье с молниями на вершине горы под грозовым небом, в полный рост', particle: 'snow', sparks: ['#a8b8ff', '#ffffff', '#7de8ff', '#c7b8ff', '#8f7bff'] },
+        { name: 'Хранительница леса', kicker: 'Гранд-образ', desc: 'Величественное изумрудно-золотое платье богини природы, корона из цветущих ветвей и сияющее древо жизни.', img: 'assets/looks/look-35.webp', alt: 'Сэцу в изумрудно-золотом платье богини природы с короной из цветущих ветвей у сияющего древа, в полный рост', particle: 'gold', sparks: ['#7dffb0', '#ffe39a', '#8fe6d8', '#fff3c4', '#ffffff'] },
+      ],
+    },
+    {
+      id: 'nozomi', name: 'Нодзоми', role: 'Звёздная навигаторша', isNew: true, unlockLevel: 100,
+      looks: [
+        { name: 'Звёздный навигатор', kicker: 'Дебют', desc: 'Синяя лётная куртка поверх белого скафандра, карта звёзд и навигационная гарнитура в обсерватории.', img: 'assets/looks/look-36.webp', alt: 'Нодзоми с белым хвостом волос и в синей лётной куртке поверх скафандра в обсерватории со звёздной картой, в полный рост', particle: 'stars', sparks: ['#ffb347', '#8fb8ff', '#fff1b8', '#ffffff', '#ff7a3d'] },
+        { name: 'Пилот кометы', kicker: 'Космический образ', desc: 'Бело-оранжевый пилотский комбинезон, шлем под мышкой и комета-звездолёт в ангаре за спиной.', img: 'assets/looks/look-37.webp', alt: 'Нодзоми в бело-оранжевом пилотском комбинезоне со шлемом в ангаре со звездолётом-кометой, в полный рост', particle: 'stars', sparks: ['#ff9a3d', '#8fc8ff', '#ffffff', '#ffe08a', '#ff6b3d'] },
+        { name: 'Космическая принцесса', kicker: 'Галактический образ', desc: 'Королевское сине-золотое платье с созвездиями, золотая тиара и звёздный плащ во дворце туманности.', img: 'assets/looks/look-38.webp', alt: 'Нодзоми в сине-золотом бальном платье с созвездиями и тиарой во дворце туманности, в полный рост', particle: 'stars', sparks: ['#8fb8ff', '#ffd37e', '#c7b8ff', '#fff3c4', '#ffffff'] },
+        { name: 'Ретро-кафе', kicker: 'Ретро-образ', desc: 'Оранжево-кремовое платье официантки с звёздным фартуком, роликовые коньки и коктейль в ретро-кафе.', img: 'assets/looks/look-39.webp', alt: 'Нодзоми в оранжево-кремовом платье официантки с фартуком в ретро-кафе с неоном, в полный рост', particle: 'solar', sparks: ['#ffb347', '#ffe8b8', '#8fc8ff', '#ff7a5c', '#ffffff'] },
+        { name: 'Голографическая поп-дива', kicker: 'Сценический образ', desc: 'Переливающееся сине-оранжевое сценическое платье, футуристический микрофон и кольца голограмм на арене.', img: 'assets/looks/look-40.webp', alt: 'Нодзоми в переливающемся сине-оранжевом сценическом платье с микрофоном на футуристической арене, в полный рост', particle: 'neon', sparks: ['#5ad8ff', '#ff9a3d', '#ff5fe4', '#fff1b8', '#ffffff'] },
+        { name: 'Капитан галактики', kicker: 'Гранд-образ', desc: 'Бело-синий капитанский мундир с золотыми эполетами, сияющий звёздный компас и созвездные крылья на мостике звездолёта.', img: 'assets/looks/look-41.webp', alt: 'Нодзоми в бело-синем капитанском мундире с золотыми эполетами и звёздным компасом на мостике звездолёта, в полный рост', particle: 'gold', sparks: ['#ffd37e', '#8fb8ff', '#fff3c4', '#ffffff', '#ff9a3d'] },
+      ],
+    },
+  ];
+
+  // Normalize legacy entries (they keep their original art, order and 10-level milestones).
+  const LEGACY_CHAR_BY_NAME = { 'Хоси': 'hoshi', 'Мидзуки': 'mizuki', 'Кагуя': 'kaguya', 'Хината': 'hinata', 'Асука': 'asuka' };
+  LOOKS.forEach((look, i) => {
+    look.charId = LEGACY_CHAR_BY_NAME[look.char] || 'hoshi';
+    look.isNew = false;
+    look.level = i === 0 ? 1 : i * 10;
+  });
+  NEW_CHARACTER_DEFS.forEach((def) => {
+    const start = LOOKS.length;
+    def.lookStart = start;
+    const indices = [];
+    def.looks.forEach((look) => {
+      indices.push(LOOKS.length);
+      LOOKS.push({
+        ...look,
+        level: def.unlockLevel,
+        char: def.name,
+        charRole: def.role,
+        charId: def.id,
+        isNew: true,
+      });
+    });
+    def.looks = indices;
+  });
+  const NEW_CHARACTER_LEVELS = NEW_CHARACTER_DEFS.map((d) => d.unlockLevel);
+  const CHARACTERS = [...LEGACY_CHAR_DEFS, ...NEW_CHARACTER_DEFS];
 
   /* ───────────── Upgrades ───────────── */
   const UPGRADES = [
@@ -275,10 +372,10 @@
   /* ───────────── Game state ───────────── */
   function defaultState() {
     return {
-      v: 2,
+      v: 3,
       level: 1, progress: 0,
       wallet: 0, totalEarned: 0,
-      unlocked: 1, activeLook: 0,
+      unlocked: 1, charactersUnlocked: 0, activeLook: 0,
       pendingPuzzle: false, completed: false,
       upgrades: { spot: 0, auto: 0, club: 0 },
       charge: 0, sound: true, clicks: 0, comboBest: 0, combo: 0,
@@ -288,12 +385,63 @@
     const n = Math.floor(Number(value));
     return Number.isFinite(n) ? n : fallback;
   }
+  function isLookUnlockedIn(s, index) {
+    if (!LOOKS[index]) return false;
+    if (index < LEGACY_LOOK_COUNT) return index < s.unlocked;
+    const ci = Math.floor((index - LEGACY_LOOK_COUNT) / LOOKS_PER_NEW_CHAR);
+    return ci >= 0 && ci < s.charactersUnlocked;
+  }
+  function isLookUnlocked(index) { return isLookUnlockedIn(state, index); }
+  function unlockedLookCountFor(s) {
+    return s.unlocked + s.charactersUnlocked * LOOKS_PER_NEW_CHAR;
+  }
+  function unlockedLookCount() { return unlockedLookCountFor(state); }
+  function unlockedLookIndicesFor(s) {
+    const out = [];
+    for (let i = 0; i < LEGACY_LOOK_COUNT; i++) if (i < s.unlocked) out.push(i);
+    for (let c = 0; c < s.charactersUnlocked; c++) {
+      const start = LEGACY_LOOK_COUNT + c * LOOKS_PER_NEW_CHAR;
+      for (let j = 0; j < LOOKS_PER_NEW_CHAR; j++) out.push(start + j);
+    }
+    return out;
+  }
+  function newCharForLevel(level) {
+    const idx = NEW_CHARACTER_LEVELS.indexOf(level);
+    return idx >= 0 ? NEW_CHARACTER_DEFS[idx] : null;
+  }
+  function pendingNewCharIndexFor(s) {
+    if (!s.pendingPuzzle) return -1;
+    const idx = NEW_CHARACTER_LEVELS.indexOf(s.level);
+    return idx >= 0 && idx >= s.charactersUnlocked ? idx : -1;
+  }
+  function pendingNewCharIndex() { return pendingNewCharIndexFor(state); }
+  function pendingRewardLookFor(s) {
+    const ci = pendingNewCharIndexFor(s);
+    if (ci >= 0) return LEGACY_LOOK_COUNT + ci * LOOKS_PER_NEW_CHAR;
+    return clamp(s.level / 10, 1, LEGACY_LOOK_COUNT - 1);
+  }
+  function pendingRewardLookIndex() { return pendingRewardLookFor(state); }
+  function isPendingLook(index) {
+    if (!state.pendingPuzzle) return false;
+    const ci = pendingNewCharIndex();
+    if (ci >= 0) {
+      const start = LEGACY_LOOK_COUNT + ci * LOOKS_PER_NEW_CHAR;
+      if (index >= start && index < start + LOOKS_PER_NEW_CHAR) return true;
+    }
+    return index === pendingRewardLookIndex();
+  }
   function sanitizeState(raw) {
     const s = defaultState();
     if (!raw || typeof raw !== 'object') return s;
     s.level = clamp(intOr(raw.level, 1), 1, MAX_LEVEL);
-    s.unlocked = clamp(intOr(raw.unlocked, 1), 1, TOTAL_LOOKS);
-    s.activeLook = clamp(intOr(raw.activeLook, 0), 0, s.unlocked - 1);
+    s.unlocked = clamp(intOr(raw.unlocked, 1), 1, LEGACY_LOOK_COUNT);
+    let chars = raw.v >= 3 ? clamp(intOr(raw.charactersUnlocked, 0), 0, NEW_CHAR_COUNT) : 0;
+    // Migrate old saves (and repair saves made before a character milestone was claimed):
+    // a character is awarded together with the corresponding 20/40/60/80/100-level puzzle.
+    NEW_CHARACTER_DEFS.forEach((def, i) => {
+      if (s.level >= def.unlockLevel && s.unlocked > def.unlockLevel / 10) chars = Math.max(chars, i + 1);
+    });
+    s.charactersUnlocked = clamp(chars, 0, NEW_CHAR_COUNT);
     s.wallet = Math.max(0, Number.isFinite(+raw.wallet) ? +raw.wallet : 0);
     s.totalEarned = Math.max(0, Number.isFinite(+raw.totalEarned) ? +raw.totalEarned : s.wallet);
     s.progress = Math.max(0, Number.isFinite(+raw.progress) ? +raw.progress : 0);
@@ -301,24 +449,27 @@
     s.comboBest = clamp(intOr(raw.comboBest, 0), 0, 30);
     s.charge = clamp(Number.isFinite(+raw.charge) ? +raw.charge : 0, 0, FEVER_NEED);
     s.sound = raw.sound !== false;
+    s.activeLook = clamp(intOr(raw.activeLook, 0), 0, TOTAL_LOOKS - 1);
+    if (!isLookUnlockedIn(s, s.activeLook)) s.activeLook = 0;
 
     let ups = raw.upgrades && typeof raw.upgrades === 'object' ? raw.upgrades : {};
     UPGRADES.forEach((u) => {
       s.upgrades[u.id] = clamp(intOr(ups[u.id], 0), 0, u.max);
     });
 
-    // A look unlocks on every 10th level. If the look for this level is still locked,
+    // A legacy look unlocks on every 10th level. If the look for this level is still locked,
     // the game waits for the player to solve the puzzle.
     const pendingIndex = s.level / 10;
     if (s.level >= 10 && s.level % 10 === 0 && s.unlocked <= pendingIndex) {
       s.pendingPuzzle = true;
       s.progress = 0;
     }
-    s.completed = s.level >= MAX_LEVEL && s.unlocked >= TOTAL_LOOKS;
+    s.completed = s.level >= MAX_LEVEL && s.unlocked >= LEGACY_LOOK_COUNT && s.charactersUnlocked >= NEW_CHAR_COUNT;
     if (s.completed) { s.progress = 0; s.pendingPuzzle = false; }
     if (s.level >= MAX_LEVEL && !s.pendingPuzzle && !s.completed) {
       // A finished run from a saved game should never be stuck.
-      s.unlocked = TOTAL_LOOKS;
+      s.unlocked = LEGACY_LOOK_COUNT;
+      s.charactersUnlocked = NEW_CHAR_COUNT;
       s.completed = true;
       s.progress = 0;
     }
@@ -342,6 +493,8 @@
     resetArmed: false, resetTimer: null,
     modalStack: [],
     viewerIndex: 0,
+    galleryFilter: 'all',
+    lastUI: {},
   };
   const els = {};
   const C_FEVER = 2 * Math.PI * 31;
@@ -375,7 +528,7 @@
   function upgradeCost(u) { return u.baseCost * Math.pow(u.growth, state.upgrades[u.id]); }
   function upgradeMaxed(u) { return state.upgrades[u.id] >= u.max; }
   function activeLook() { return LOOKS[state.activeLook]; }
-  function pendingLookIndex() { return clamp(state.level / 10, 1, TOTAL_LOOKS - 1); }
+  function pendingLookIndex() { return clamp(state.level / 10, 1, LEGACY_LOOK_COUNT - 1); }
   function nextMilestoneLevel() { return Math.min(MAX_LEVEL, (Math.floor(state.level / 10) + 1) * 10); }
 
   /* ───────────── Toasts & floating effects ───────────── */
@@ -429,7 +582,7 @@
       els.fxLayer.appendChild(g);
       setTimeout(() => g.remove(), 1200);
     }
-    if (ambient) ambient.burst(x, y, { count: crit ? 20 : 8, power: crit ? 1.45 : 1, colors: activeLook().sparks });
+    if (ambient) ambient.burst(x, y, { count: crit ? 14 : 6, power: crit ? 1.4 : 1, colors: activeLook().sparks });
   }
 
   /* ───────────── UI: upgrades ───────────── */
@@ -446,27 +599,41 @@
         </span>
         <span class="upg-cost">${icon('i-spark')}<span class="upg-cost-value">0</span></span>
       </button>`).join('');
-  }
-  function updateUpgradeCards() {
+    ui.upgradeRefs = {};
     UPGRADES.forEach((u) => {
       const card = els.upgradeGrid.querySelector(`[data-upgrade="${u.id}"]`);
       if (!card) return;
+      ui.upgradeRefs[u.id] = {
+        card,
+        lvl: card.querySelector('.upg-lvl'),
+        effect: card.querySelector('.upg-effect'),
+        costIcon: card.querySelector('.upg-cost .icon'),
+        costValue: card.querySelector('.upg-cost-value'),
+      };
+    });
+  }
+  function updateUpgradeCards() {
+    if (!ui.upgradeRefs) return;
+    UPGRADES.forEach((u) => {
+      const ref = ui.upgradeRefs[u.id];
+      if (!ref) return;
+      const { card } = ref;
       const lvl = state.upgrades[u.id];
       const maxed = lvl >= u.max;
       const cost = upgradeCost(u);
       const can = !maxed && state.wallet + 1e-9 >= cost;
-      card.classList.toggle('can-buy', can);
-      card.classList.toggle('is-max', maxed);
-      card.disabled = !can;
-      card.setAttribute('aria-label', `${u.name}: ${u.desc}. Уровень ${lvl}. ${maxed ? 'Максимум' : 'Цена ' + fmtInt(Math.ceil(cost)) + ' сияния'}`);
-      setText(card.querySelector('.upg-lvl'), maxed ? 'МАКС' : `ур. ${lvl}`);
-      setText(card.querySelector('.upg-effect'), u.effect(lvl));
-      const costBox = card.querySelector('.upg-cost');
-      if (maxed) {
-        costBox.innerHTML = '<span class="upg-cost-value">МАКС</span>';
-      } else {
-        costBox.innerHTML = `${icon('i-spark')}<span class="upg-cost-value">${fmtInt(Math.ceil(cost))}</span>`;
+      if (card.classList.contains('can-buy') !== can) card.classList.toggle('can-buy', can);
+      if (card.classList.contains('is-max') !== maxed) card.classList.toggle('is-max', maxed);
+      if (card.disabled !== !can) card.disabled = !can;
+      const label = `${u.name}: ${u.desc}. Уровень ${lvl}. ${maxed ? 'Максимум' : 'Цена ' + fmtInt(Math.ceil(cost)) + ' сияния'}`;
+      if (card.dataset.ariaLabel !== label) {
+        card.dataset.ariaLabel = label;
+        card.setAttribute('aria-label', label);
       }
+      setText(ref.lvl, maxed ? 'МАКС' : `ур. ${lvl}`);
+      setText(ref.effect, u.effect(lvl));
+      if (ref.costIcon.hidden !== maxed) ref.costIcon.hidden = maxed;
+      setText(ref.costValue, maxed ? 'МАКС' : fmtInt(Math.ceil(cost)));
     });
   }
   function buyUpgrade(id) {
@@ -494,32 +661,50 @@
   /* ───────────── UI: timeline ───────────── */
   function renderTimeline() {
     if (!els.timeline) return;
-    const pendingIndex = state.pendingPuzzle ? pendingLookIndex() : -1;
-    els.timeline.innerHTML = LOOKS.map((look, i) => {
+    const pendingIndex = state.pendingPuzzle ? Math.floor(state.level / 10) : -1;
+    const activeNode = state.activeLook < LEGACY_LOOK_COUNT
+      ? state.activeLook
+      : Math.round(NEW_CHARACTER_DEFS[Math.floor((state.activeLook - LEGACY_LOOK_COUNT) / LOOKS_PER_NEW_CHAR)].unlockLevel / 10);
+    els.timeline.innerHTML = LOOKS.slice(0, LEGACY_LOOK_COUNT).map((look, i) => {
       const unlocked = i < state.unlocked;
-      const active = i === state.activeLook;
+      const active = activeNode === i;
       const isNext = !unlocked && i === state.unlocked;
       const pending = pendingIndex === i;
+      const level = i === 0 ? 1 : i * 10;
+      const newChar = newCharForLevel(level);
+      const newUnlocked = !!newChar && NEW_CHARACTER_DEFS.indexOf(newChar) < state.charactersUnlocked;
       const cls = ['journey-node'];
       if (unlocked) cls.push('unlocked');
       if (active) cls.push('active');
       if (isNext && !pending) cls.push('next');
       if (pending) cls.push('pending');
-      const levelText = i === 0 ? '1' : String(i * 10);
+      if (newChar) cls.push('has-star');
+      const levelText = i === 0 ? '1' : String(level);
       let dot;
       if (unlocked) dot = `<img src="${look.img}" alt="" draggable="false">`;
       else if (pending) dot = icon('i-puzzle');
       else if (isNext) dot = icon('i-spark');
       else dot = icon('i-lock');
       const check = unlocked && !active ? `<span class="node-check">${icon('i-check')}</span>` : '';
+      const starBadge = newChar
+        ? `<span class="node-new-star${newUnlocked ? ' is-open' : ''}" aria-hidden="true">★</span>`
+        : '';
       const label = pending ? 'Пазл!' : (isNext ? 'образ' : levelText);
+      const prize = newChar
+        ? `образ ${pad2(i + 1)} и новая звезда ${newChar.name} (6 образов)`
+        : `образ ${pad2(i + 1)}`;
       const aria = unlocked
-        ? `Образ ${pad2(i + 1)}: ${look.name}, ${look.char}${active ? ' — сейчас на сцене' : ''}`
+        ? `Образ ${pad2(i + 1)}: ${look.name}, ${look.char}${newChar ? ', а также новая звезда ' + newChar.name : ''}${active ? ' — сейчас на сцене' : ''}`
         : pending
-          ? `Собери пазл и получи образ ${pad2(i + 1)}`
-          : `Образ ${pad2(i + 1)} откроется на ${i === 1 ? '10' : i * 10} уровне`;
-      return `<button class="${cls.join(' ')}" type="button" data-look="${i}" aria-label="${aria}" title="${unlocked ? look.name : pending ? 'Нажми, чтобы собрать пазл' : 'Уровень ' + (i * 10)}">
-        <span class="node-dot">${dot}${check}</span>
+          ? `Собери пазл и получи: ${prize}`
+          : `${prize} откроется на ${level} уровне`;
+      const title = pending
+        ? (newChar ? `Собери пазл: ${newChar.name} и 6 образов!` : 'Нажми, чтобы собрать пазл')
+        : unlocked
+          ? (newChar ? `${look.name} · ${newChar.name} уже в составе` : look.name)
+          : `Уровень ${level}${newChar ? ' · новая звезда ' + newChar.name : ''}`;
+      return `<button class="${cls.join(' ')}" type="button" data-look="${i}" aria-label="${aria}" title="${title}">
+        <span class="node-dot">${dot}${check}${starBadge}</span>
         <span class="node-level">${label}</span>
       </button>`;
     }).join('');
@@ -539,7 +724,7 @@
     if (els.lookTotal) setText(els.lookTotal, `/ ${pad2(TOTAL_LOOKS)}`);
     setText(els.walletValue, fmtInt(state.wallet));
     setText(els.incomeRate, fmtRate(autoRateNow()));
-    setText(els.galleryCount, `${state.unlocked}/${TOTAL_LOOKS}`);
+    setText(els.galleryCount, `${unlockedLookCount()}/${TOTAL_LOOKS}`);
 
     // progress
     let pct, pLabel, pText;
@@ -561,14 +746,21 @@
 
     let note;
     if (pending) {
-      note = `<b>Пазл ждёт решения!</b> Собери образ «${LOOKS[pendingLookIndex()].name}» — и он твой.`;
+      const reward = LOOKS[pendingRewardLookIndex()];
+      const newIdx = pendingNewCharIndex();
+      note = newIdx >= 0
+        ? `<b>Пазл ждёт решения!</b> Новая звезда ${NEW_CHARACTER_DEFS[newIdx].name} и 6 образов — собери «${reward.name}»!`
+        : `<b>Пазл ждёт решения!</b> Собери образ «${reward.name}» — и он твой.`;
     } else if (completed || state.level >= MAX_LEVEL) {
-      note = `<b>Все ${TOTAL_LOOKS} образов открыты!</b> ${ALL_STARS} — легенды сцены. Бис на бис!`;
+      note = `<b>${TOTAL_LOOKS} образ и ${TOTAL_CHARS} звёзд открыты!</b> ${ALL_STARS} — легенды сцены. Бис на бис!`;
     } else {
       const nextL = nextMilestoneLevel();
       const away = Math.max(1, nextL - state.level);
       const target = LOOKS[nextL / 10];
-      note = `До нового образа «${target.name}» — ${away} ${plural(away, ['уровень', 'уровня', 'уровней'])}`;
+      const nextChar = newCharForLevel(nextL);
+      note = nextChar
+        ? `До новой звезды ${nextChar.name} и образа «${target.name}» — ${away} ${plural(away, ['уровень', 'уровня', 'уровней'])}`
+        : `До нового образа «${target.name}» — ${away} ${plural(away, ['уровень', 'уровня', 'уровней'])}`;
     }
     if (els.milestoneNote.dataset.html !== note) {
       els.milestoneNote.dataset.html = note;
@@ -583,7 +775,7 @@
     els.clickBtn.classList.toggle('is-pending', pending);
     if (pending) {
       setText(els.clickTitle, 'Собрать образ');
-      setText(els.clickSub, 'Лёгкий пазл 2×2 · награда внутри');
+      setText(els.clickSub, pendingNewCharIndex() >= 0 ? 'Лёгкий пазл 2×2 · новая звезда и 6 образов!' : 'Лёгкий пазл 2×2 · награда внутри');
     } else {
       setText(els.clickTitle, completed ? 'Бис на бис!' : 'Выступить!');
       setText(els.clickSub, `+${fmtRate(clickValueNow(false))} сияния за клик${fever ? ' · овация ×3' : ''}`);
@@ -631,17 +823,26 @@
 
   /* ───────────── Look switching ───────────── */
   function preloadNextLook() {
-    const next = LOOKS[Math.min(TOTAL_LOOKS - 1, state.unlocked)];
-    if (next && next.img !== activeLook().img) {
-      const im = new Image();
-      im.src = next.img;
+    const candidates = [];
+    if (state.unlocked < LEGACY_LOOK_COUNT) candidates.push(state.unlocked);
+    if (state.charactersUnlocked < NEW_CHAR_COUNT) {
+      candidates.push(LEGACY_LOOK_COUNT + state.charactersUnlocked * LOOKS_PER_NEW_CHAR);
     }
+    const activeImg = activeLook().img;
+    candidates.forEach((idx) => {
+      const look = LOOKS[idx];
+      if (!look || look.img === activeImg) return;
+      const im = new Image();
+      im.src = look.img;
+    });
   }
   function applyLook(index, opts = {}) {
     const look = LOOKS[index];
     if (!look) return;
     const instant = !!opts.instant;
     document.body.dataset.look = String(index);
+    if (index >= LEGACY_LOOK_COUNT) document.body.dataset.char = look.charId;
+    else document.body.removeAttribute('data-char');
     setText(els.lookNumber, pad2(index + 1));
     setText(els.lookKicker, `${look.char} · ${look.kicker}`);
     setText(els.lookName, look.name);
@@ -690,16 +891,16 @@
     preloadNextLook();
   }
   function setActiveLook(index) {
-    if (index < 0 || index >= state.unlocked) return false;
+    if (!isLookUnlocked(index)) return false;
     if (index === state.activeLook) { showToast('Этот образ уже на сцене', 'i-spark'); return false; }
     state.activeLook = index;
     applyLook(index);
     renderTimeline();
-    renderGallery();
+    if (els.galleryModal && !els.galleryModal.hidden) renderGallery();
     refreshUI();
     saveState();
     Sound.switchLook();
-    showToast(`Образ «${LOOKS[index].name}» на сцене!`, 'i-spark');
+    showToast(`Образ «${LOOKS[index].name}» (${LOOKS[index].char}) на сцене!`, 'i-spark');
     return true;
   }
 
@@ -716,13 +917,14 @@
     setText(els.viewerDesc, look.desc);
     setText(els.viewerCharPill, look.char);
     setText(els.viewerRoleChip, look.charRole);
-    setText(els.viewerLevelChip, index === 0 ? 'Уровень 1' : `Уровень ${index * 10}`);
+    setText(els.viewerLevelChip, look.level === 1 ? 'Уровень 1' : `Уровень ${look.level}`);
     const isActive = index === state.activeLook;
     els.viewerApplyBtn.disabled = isActive;
     els.viewerApplyBtn.innerHTML = isActive
       ? `${icon('i-check')} Уже на сцене`
       : `Надеть на сцену ${icon('i-arrow')}`;
-    const many = state.unlocked > 1;
+    const unlockedList = unlockedLookIndicesFor(state);
+    const many = unlockedList.length > 1;
     els.lookPrevBtn.hidden = !many;
     els.lookNextBtn.hidden = !many;
     els.viewerHint.textContent = many
@@ -731,15 +933,17 @@
   }
   function openLookViewer(index) {
     if (!els.lookModal) return;
-    const idx = clamp(Math.round(Number(index) || 0), 0, state.unlocked - 1);
+    let idx = clamp(Math.round(Number(index) || 0), 0, TOTAL_LOOKS - 1);
+    if (!isLookUnlocked(idx)) idx = state.activeLook;
     renderViewer(idx);
     openModal('lookModal', '#lookCloseBtn');
     Sound.select();
   }
   function stepViewer(dir) {
-    if (state.unlocked <= 1) return;
-    const cur = clamp(Number.isInteger(ui.viewerIndex) ? ui.viewerIndex : state.activeLook, 0, state.unlocked - 1);
-    const next = (cur + dir + state.unlocked) % state.unlocked;
+    const unlockedList = unlockedLookIndicesFor(state);
+    if (unlockedList.length <= 1) return;
+    const curPos = Math.max(0, unlockedList.indexOf(Number.isInteger(ui.viewerIndex) ? ui.viewerIndex : state.activeLook));
+    const next = unlockedList[(curPos + dir + unlockedList.length) % unlockedList.length];
     renderViewer(next);
     Sound.switchLook();
   }
@@ -786,48 +990,110 @@
   }
 
   /* ───────────── Gallery ───────────── */
+  function charUnlockedCount(def) {
+    return def.looks.reduce((n, idx) => n + (isLookUnlocked(idx) ? 1 : 0), 0);
+  }
   function renderGallery() {
     if (!els.galleryGrid) return;
-    const pendingIndex = state.pendingPuzzle ? pendingLookIndex() : -1;
-    els.gallerySub.textContent = state.pendingPuzzle
-      ? `Пазл ждёт решения! Собери образ «${LOOKS[pendingIndex].name}», чтобы продолжить путь.`
-      : state.completed
-        ? `Все ${TOTAL_LOOKS} образов открыты! ${ALL_STARS} — легенды сцены.`
-        : `Открыто ${state.unlocked} из ${TOTAL_LOOKS} образов. Новый образ — на каждом десятом уровне!`;
+    const pendingReward = LOOKS[pendingRewardLookIndex()];
+    const pendingNewIdx = pendingNewCharIndex();
+    if (state.pendingPuzzle) {
+      els.gallerySub.textContent = pendingNewIdx >= 0
+        ? `Пазл ждёт решения! Собери «${pendingReward.name}» — и откроется новая звезда ${NEW_CHARACTER_DEFS[pendingNewIdx].name} вместе с шестью образами.`
+        : `Пазл ждёт решения! Собери образ «${pendingReward.name}», чтобы продолжить путь.`;
+    } else if (state.completed) {
+      els.gallerySub.textContent = `Все ${TOTAL_LOOKS} образ и ${TOTAL_CHARS} звёзд открыты! ${ALL_STARS} — легенды сцены.`;
+    } else {
+      els.gallerySub.textContent = `Открыто ${unlockedLookCount()} из ${TOTAL_LOOKS} образов. Десять звёзд, у каждой из пяти новых — по шесть образов. Новые звёзды ждут на 20, 40, 60, 80 и 100 уровнях!`;
+    }
 
-    els.galleryGrid.innerHTML = LOOKS.map((look, i) => {
-      const unlocked = i < state.unlocked;
-      const active = i === state.activeLook;
-      const pending = pendingIndex === i;
-      const num = `Образ ${pad2(i + 1)}`;
-      if (unlocked) {
-        return `<button class="gallery-item unlocked${active ? ' active' : ''}" type="button" data-gallery="${i}" aria-label="${num}: ${look.name}, ${look.char}${active ? ' — сейчас на сцене' : '. Рассмотреть в полный рост'}">
-          <img src="${look.img}" alt="" loading="lazy" draggable="false">
+    const filter = ui.galleryFilter || 'all';
+    let chars;
+    if (filter === 'new') chars = NEW_CHARACTER_DEFS;
+    else if (filter === 'all') chars = CHARACTERS;
+    else chars = CHARACTERS.filter((c) => c.id === filter);
+    if (!chars.length) chars = CHARACTERS;
+
+    if (els.galleryFilters) {
+      const newUnlocked = NEW_CHARACTER_DEFS.reduce((n, c) => n + charUnlockedCount(c), 0);
+      const chips = [
+        { id: 'all', label: 'Все звёзды', count: `${unlockedLookCount()}/${TOTAL_LOOKS}` },
+        { id: 'new', label: 'Новые звёзды', count: `${newUnlocked}/${NEW_CHAR_COUNT * LOOKS_PER_NEW_CHAR}` },
+        ...NEW_CHARACTER_DEFS.map((c) => ({ id: c.id, label: c.name, count: `${charUnlockedCount(c)}/${c.looks.length}` })),
+        ...LEGACY_CHAR_DEFS.map((c) => ({ id: c.id, label: c.name, count: `${charUnlockedCount(c)}/${c.looks.length}` })),
+      ];
+      els.galleryFilters.innerHTML = chips.map((chip) =>
+        `<button class="gallery-filter${chip.id === filter ? ' is-active' : ''}" type="button" role="tab" aria-selected="${chip.id === filter}" data-filter="${chip.id}">
+          <span>${chip.label}</span><b>${chip.count}</b>
+        </button>`).join('');
+    }
+
+    els.galleryGrid.innerHTML = chars.map((def) => {
+      const openCount = charUnlockedCount(def);
+      const allOpen = openCount === def.looks.length;
+      const pendingChar = pendingNewIdx >= 0 && NEW_CHARACTER_DEFS[pendingNewIdx] === def;
+      let note;
+      if (pendingChar) note = 'Пазл ждёт решения!';
+      else if (allOpen) note = 'Коллекция открыта';
+      else if (def.isNew) note = `Откроется на ${def.unlockLevel} уровне`;
+      else note = 'Откроется по пути к звёздам';
+
+      const cards = def.looks.map((i) => {
+        const look = LOOKS[i];
+        const unlocked = isLookUnlocked(i);
+        const active = i === state.activeLook;
+        const pending = isPendingLook(i);
+        const num = `Образ ${pad2(i + 1)}`;
+        if (unlocked) {
+          return `<button class="gallery-item unlocked${active ? ' active' : ''}" type="button" data-gallery="${i}" aria-label="${num}: ${look.name}, ${look.char}${active ? ' — сейчас на сцене' : '. Рассмотреть в полный рост'}">
+            <img src="${look.img}" alt="" loading="lazy" decoding="async" draggable="false">
+            <span class="gallery-shade"></span>
+            <span class="gallery-num">${num}</span>
+            ${active ? `<span class="gallery-state">${icon('i-check')}</span>` : ''}
+            <span class="gallery-body">
+              <span class="gallery-kicker">${look.char} · ${look.kicker}</span>
+              <strong class="gallery-name">${look.name}</strong>
+              <span class="gallery-desc">${look.desc}</span>
+              <span class="gallery-action">${active ? 'На сцене · смотреть' : 'Весь рост'}</span>
+            </span>
+          </button>`;
+        }
+        const lockTitle = pending
+          ? (look.isNew ? `Пазл ждёт! ${look.char}` : 'Пазл ждёт!')
+          : (look.isNew ? `Образ ${look.char}` : 'Секретный образ');
+        const lockSub = pending
+          ? 'Нажми, чтобы собрать'
+          : (look.isNew ? `Откроется на ${look.level} уровне` : `Откроется на ${look.level} уровне`);
+        return `<button class="gallery-item locked${pending ? ' is-next' : ''}" type="button" data-gallery="${i}" aria-label="${pending ? `Собрать пазл и открыть: ${look.name}, ${look.char}` : `Секретный образ ${look.char}. Откроется на ${look.level} уровне`}">
+          <img src="${look.img}" alt="" loading="lazy" decoding="async" aria-hidden="true" draggable="false">
           <span class="gallery-shade"></span>
           <span class="gallery-num">${num}</span>
-          ${active ? `<span class="gallery-state">${icon('i-check')}</span>` : ''}
+          <span class="gallery-lock-cover">
+            <span class="lock-orb">${icon(pending ? 'i-puzzle' : 'i-lock')}</span>
+            <b>${lockTitle}</b>
+            <span>${lockSub}</span>
+          </span>
           <span class="gallery-body">
-            <span class="gallery-kicker">${look.char} · ${look.kicker}</span>
-            <strong class="gallery-name">${look.name}</strong>
-            <span class="gallery-desc">${look.desc}</span>
-            <span class="gallery-action">${active ? 'На сцене · смотреть' : 'Весь рост'}</span>
+            <span class="gallery-kicker">${pending ? 'Награда за пазл' : (look.isNew ? 'Новая звезда · 6 образов' : 'Скоро на сцене')}</span>
+            <strong class="gallery-name">${pending ? look.name : '???'}</strong>
           </span>
         </button>`;
-      }
-      return `<button class="gallery-item locked${pending ? ' is-next' : ''}" type="button" data-gallery="${i}" aria-label="${pending ? 'Собрать пазл и открыть новый образ' : `Секретный образ. Откроется на ${i * 10} уровне`}">
-        <img src="${look.img}" alt="" loading="lazy" aria-hidden="true" draggable="false">
-        <span class="gallery-shade"></span>
-        <span class="gallery-num">${num}</span>
-        <span class="gallery-lock-cover">
-          <span class="lock-orb">${icon(pending ? 'i-puzzle' : 'i-lock')}</span>
-          <b>${pending ? 'Пазл ждёт!' : 'Секретный образ'}</b>
-          <span>${pending ? 'Нажми, чтобы собрать' : `Откроется на ${i * 10} уровне`}</span>
-        </span>
-        <span class="gallery-body">
-          <span class="gallery-kicker">${pending ? 'Награда за пазл' : 'Скоро на сцене'}</span>
-          <strong class="gallery-name">${pending ? 'Новый образ' : '???'}</strong>
-        </span>
-      </button>`;
+      }).join('');
+
+      return `<section class="gallery-char-section${def.isNew ? ' is-new-star' : ''}" data-char="${def.id}" aria-label="${def.name} — ${def.role}">
+        <header class="gallery-char-head">
+          <div class="gallery-char-title">
+            <span class="gallery-char-role">${def.role}</span>
+            <h3>${def.name}</h3>
+          </div>
+          <div class="gallery-char-meta">
+            ${def.isNew ? '<span class="gallery-char-tag">Новая звезда</span>' : ''}
+            <span class="gallery-char-count">${openCount}/${def.looks.length}</span>
+            <span class="gallery-char-note">${note}</span>
+          </div>
+        </header>
+        <div class="gallery-grid">${cards}</div>
+      </section>`;
     }).join('');
   }
   function openGallery() {
@@ -867,6 +1133,7 @@
     closeModal('howModal');
     closeModal('lookModal');
     ui.viewerIndex = 0;
+    ui.galleryFilter = 'all';
     document.body.classList.remove('fever', 'modal-open');
     if (els.revealView) els.revealView.hidden = true;
     if (els.puzzlePlayView) els.puzzlePlayView.hidden = false;
@@ -931,11 +1198,14 @@
     }
     clearTimeout(ui.puzzleTimer);
     ui.pendingAutoOpen = false;
-    const lookIndex = pendingLookIndex();
+    const lookIndex = pendingRewardLookIndex();
     const look = LOOKS[lookIndex];
-    const isFinal = lookIndex === TOTAL_LOOKS - 1;
+    const newIdx = pendingNewCharIndex();
+    const newChar = newIdx >= 0 ? NEW_CHARACTER_DEFS[newIdx] : null;
+    const isFinal = state.level >= MAX_LEVEL;
     const p = {
-      lookIndex, tiles: [0, 1, 2, 3], selected: null, swaps: 0,
+      lookIndex, legacyIndex: pendingLookIndex(), newCharIdx: newIdx, final: isFinal,
+      tiles: [0, 1, 2, 3], selected: null, swaps: 0,
       locked: false, solved: false, revealShown: false,
       hintTimer: null, revealTimer: null,
     };
@@ -944,10 +1214,16 @@
     [p.tiles[pair[0]], p.tiles[pair[1]]] = [p.tiles[pair[1]], p.tiles[pair[0]]];
     ui.puzzle = p;
 
-    setText(els.puzzleEyebrow, isFinal ? 'ЛЁГКИЙ ПАЗЛ · 2 × 2 · ГРАНД-ФИНАЛ' : `ЛЁГКИЙ ПАЗЛ · 2 × 2 · УРОВЕНЬ ${state.level}`);
-    setText(els.puzzleTitle, isFinal ? 'Собери гранд-финал' : 'Собери новый образ');
-    els.puzzleLead.innerHTML = `${look.char} примеряет новый образ <b>«${look.name}»</b>. Две детали картинки перепутаны местами — поменяй их, и награда твоя!`;
-    setText(els.puzzleReward, `Образ «${look.name}»`);
+    setText(els.puzzleEyebrow, isFinal
+      ? 'ЛЁГКИЙ ПАЗЛ · 2 × 2 · ГРАНД-ФИНАЛ'
+      : newChar
+        ? 'ЛЁГКИЙ ПАЗЛ · 2 × 2 · НОВАЯ ЗВЕЗДА'
+        : `ЛЁГКИЙ ПАЗЛ · 2 × 2 · УРОВЕНЬ ${state.level}`);
+    setText(els.puzzleTitle, isFinal ? 'Собери гранд-финал' : newChar ? `Открой новую звезду ${newChar.name}` : 'Собери новый образ');
+    els.puzzleLead.innerHTML = newChar
+      ? `<b>${newChar.name}</b> — новая звезда! Собери образ <b>«${look.name}»</b>, и откроются все <b>6 её образов</b>. Две детали перепутаны — поменяй их местами!`
+      : `${look.char} примеряет новый образ <b>«${look.name}»</b>. Две детали картинки перепутаны местами — поменяй их, и награда твоя!`;
+    setText(els.puzzleReward, newChar ? `Новая звезда ${newChar.name} · 6 образов` : `Образ «${look.name}»`);
     els.puzzlePlayView.hidden = false;
     els.revealView.hidden = true;
     els.revealView.classList.remove('is-final');
@@ -1031,21 +1307,28 @@
     const p = ui.puzzle;
     if (!p) return;
     const look = LOOKS[p.lookIndex];
-    const isFinal = p.lookIndex === TOTAL_LOOKS - 1;
+    const isFinal = !!p.final;
+    const isNewChar = p.newCharIdx >= 0;
     els.puzzlePlayView.hidden = true;
     els.revealView.hidden = false;
     els.revealView.classList.toggle('is-final', isFinal);
     els.revealImg.src = look.img;
     els.revealImg.alt = look.alt;
-    setText(els.revealEyebrow, isFinal ? 'ПАЗЛ СОБРАН · ГРАНД-ФИНАЛ' : `ПАЗЛ СОБРАН · УРОВЕНЬ ${state.level}`);
+    setText(els.revealEyebrow, isFinal ? 'ПАЗЛ СОБРАН · ГРАНД-ФИНАЛ' : isNewChar ? 'ПАЗЛ СОБРАН · НОВАЯ ЗВЕЗДА' : `ПАЗЛ СОБРАН · УРОВЕНЬ ${state.level}`);
     setText(els.revealKicker, `${look.char} · ${look.kicker}`);
     setText(els.revealName, look.name);
     setText(els.revealDesc, look.desc);
     setText(els.revealStamp, `Образ ${pad2(p.lookIndex + 1)} / ${pad2(TOTAL_LOOKS)}`);
-    setText(els.revealLevelChip, isFinal ? `${MAX_LEVEL} уровень · все образы открыты` : `${state.level} уровень достигнут`);
+    setText(els.revealLevelChip, isFinal
+      ? `${MAX_LEVEL} уровень · все образы открыты`
+      : isNewChar
+        ? `${look.level} уровень · +6 образов`
+        : `${state.level} уровень достигнут`);
     setText(els.revealNote, isFinal
-      ? `Все ${TOTAL_LOOKS} образов открыты! ${ALL_STARS} — настоящие легенды сцены.`
-      : `Образ ${pad2(p.lookIndex + 1)} из ${pad2(TOTAL_LOOKS)} · бонус +25% к сиянию уже действует!`);
+      ? `${TOTAL_LOOKS} образ и ${TOTAL_CHARS} звёзд открыты! ${ALL_STARS} — настоящие легенды сцены.`
+      : isNewChar
+        ? `Новая звезда ${look.char} и все 6 её образов открыты! А ещё +25% к сиянию уже действует.`
+        : `Образ ${pad2(p.lookIndex + 1)} из ${pad2(TOTAL_LOOKS)} · бонус +25% к сиянию уже действует!`);
     els.revealBtn.innerHTML = (isFinal ? 'Зажечь гранд-финал ' : 'На сцену ') + icon('i-arrow');
     p.revealShown = true;
     const card = els.puzzleModal.querySelector('.puzzle-card');
@@ -1056,8 +1339,10 @@
   }
   function closeReveal() {
     const p = ui.puzzle;
-    const isFinal = !!(p && p.lookIndex === TOTAL_LOOKS - 1);
-    const name = activeLook().name;
+    const isFinal = !!(p && p.final);
+    const isNewChar = !!(p && p.newCharIdx >= 0);
+    const look = activeLook();
+    const name = look.name;
     if (p) clearTimeout(p.revealTimer);
     closeModal('puzzleModal');
     ui.puzzle = null;
@@ -1065,13 +1350,17 @@
     els.puzzlePlayView.hidden = false;
     els.revealView.classList.remove('is-final');
     showToast(
-      isFinal ? `Гранд-финал! Все ${TOTAL_LOOKS} образов открыты. ${ALL_STARS} — легенды сцены!` : `Новый образ «${name}» уже на сцене! +25% к сиянию.`,
+      isFinal
+        ? `Гранд-финал! ${TOTAL_LOOKS} образ и ${TOTAL_CHARS} звёзд открыты. ${ALL_STARS} — легенды сцены!`
+        : isNewChar
+          ? `Новая звезда ${look.char}! Открыто 6 образов и бонус +25% к сиянию.`
+          : `Новый образ «${name}» уже на сцене! +25% к сиянию.`,
       isFinal ? 'i-star' : 'i-spark', 'gold', isFinal ? 4200 : 3200
     );
     if (window.innerWidth <= 900) window.scrollTo({ top: 0, behavior: 'smooth' });
     refreshUI();
     saveState();
-    if (isFinal && ambient) ambient.burst(window.innerWidth * 0.42, window.innerHeight * 0.42, { count: 38, power: 1.35, colors: LOOKS[TOTAL_LOOKS - 1].sparks });
+    if (isFinal && ambient) ambient.burst(window.innerWidth * 0.42, window.innerHeight * 0.42, { count: 22, power: 1.3, colors: look.sparks });
   }
   function closePuzzle() {
     const p = ui.puzzle;
@@ -1145,15 +1434,17 @@
     bumpLevelNumber();
     ui.lastLevelToast = performance.now();
     Sound.milestone();
-    const lookIndex = pendingLookIndex();
-    const look = LOOKS[lookIndex];
+    const look = LOOKS[pendingRewardLookIndex()];
+    const newIdx = pendingNewCharIndex();
     renderTimeline();
     refreshUI();
     saveState();
-    const isFinal = lookIndex === TOTAL_LOOKS - 1;
+    const isFinal = state.level >= MAX_LEVEL;
     const text = isFinal
       ? `Уровень ${MAX_LEVEL}! Гранд-финал совсем рядом — собери образ «${look.name}»!`
-      : `Уровень ${state.level}! ${look.char} готовит образ «${look.name}» — реши лёгкий пазл 2×2.`;
+      : newIdx >= 0
+        ? `Уровень ${state.level}! Новая звезда ${NEW_CHARACTER_DEFS[newIdx].name} и 6 образов ждут — реши лёгкий пазл 2×2.`
+        : `Уровень ${state.level}! ${look.char} готовит образ «${look.name}» — реши лёгкий пазл 2×2.`;
     showToast(text, 'i-puzzle', 'gold', 4400);
     clearTimeout(ui.puzzleTimer);
     ui.puzzleTimer = setTimeout(() => {
@@ -1164,18 +1455,21 @@
   }
   function completePuzzle(lookIndex) {
     if (!state.pendingPuzzle) return;
+    const legacyIndex = pendingLookIndex();
+    const newIdx = pendingNewCharIndex();
     state.pendingPuzzle = false;
-    state.unlocked = Math.max(state.unlocked, lookIndex + 1);
+    state.unlocked = Math.max(state.unlocked, legacyIndex + 1);
+    if (newIdx >= 0) state.charactersUnlocked = Math.max(state.charactersUnlocked, newIdx + 1);
     state.activeLook = lookIndex;
     state.progress = 0;
     state.combo = 0;
     if (state.level >= MAX_LEVEL) {
       state.level = MAX_LEVEL;
-      if (state.unlocked >= TOTAL_LOOKS) state.completed = true;
+      if (state.unlocked >= LEGACY_LOOK_COUNT && state.charactersUnlocked >= NEW_CHAR_COUNT) state.completed = true;
     }
     applyLook(lookIndex);
     renderTimeline();
-    renderGallery();
+    if (els.galleryModal && !els.galleryModal.hidden) renderGallery();
     refreshUI();
     saveState();
   }
@@ -1208,7 +1502,7 @@
       els.feverBtn.classList.remove('shake');
       void els.feverBtn.offsetWidth;
       els.feverBtn.classList.add('shake');
-      showToast(`Овация заряжена на ${Math.floor(state.charge)}%. Кликай по Хоси, чтобы ускорить!`, 'i-bolt');
+      showToast(`Овация заряжена на ${Math.floor(state.charge)}%. Кликай по ${activeLook().char}, чтобы ускорить!`, 'i-bolt');
       return;
     }
     state.charge = 0;
@@ -1297,10 +1591,16 @@
       this.mode = PARTICLE_MODES.sakura;
       this.colors = LOOKS[0].sparks.slice();
       this.w = 0; this.h = 0; this.dpr = 1; this.time = 0;
+      this.reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      this.lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+        (navigator.deviceMemory && navigator.deviceMemory <= 4);
+      if (this.lowPower) document.documentElement.classList.add('low-power');
       this.resize();
     }
     resize() {
-      this.dpr = Math.min(2, window.devicePixelRatio || 1);
+      const mobile = window.innerWidth < 700;
+      const cap = mobile || this.lowPower ? 1.25 : 1.5;
+      this.dpr = Math.min(cap, window.devicePixelRatio || 1);
       this.w = window.innerWidth;
       this.h = window.innerHeight;
       this.canvas.width = Math.round(this.w * this.dpr);
@@ -1308,8 +1608,10 @@
       this.fillAmbient(true);
     }
     targetCount() {
-      const scale = this.w < 700 ? 0.52 : this.w < 1100 ? 0.8 : 1;
-      return Math.round(this.mode.count * scale);
+      if (this.reducedMotion) return 0;
+      const scale = this.w < 700 ? 0.36 : this.w < 1100 ? 0.52 : 0.68;
+      const low = this.lowPower ? 0.78 : 1;
+      return Math.max(4, Math.round(this.mode.count * scale * low));
     }
     setTheme(look) {
       this.modeName = PARTICLE_MODES[look.particle] ? look.particle : 'sakura';
@@ -1371,6 +1673,15 @@
     }
     update(dt) {
       if (!this.ctx || this.w === 0) return;
+      if (this.reducedMotion && this.parts.length === 0) {
+        if (this.wasDrawn) {
+          this.ctx.setTransform(1, 0, 0, 1, 0, 0);
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          this.wasDrawn = false;
+        }
+        return;
+      }
+      this.wasDrawn = true;
       this.time += dt;
       for (let i = this.parts.length - 1; i >= 0; i--) {
         const p = this.parts[i];
@@ -1399,6 +1710,8 @@
       ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       const lightMode = ['stars', 'neon', 'gold', 'snow', 'ember', 'solar', 'fire'].includes(this.modeName);
+      // Additive blending gives a soft glow without expensive per-particle shadowBlur.
+      ctx.globalCompositeOperation = lightMode ? 'lighter' : 'source-over';
       for (const p of this.parts) {
         const s = p.size;
         let alpha = p.alpha;
@@ -1410,8 +1723,6 @@
         ctx.rotate(p.rot);
         ctx.fillStyle = p.color;
         ctx.strokeStyle = p.color;
-        const glow = p.kind === 'burst' || lightMode;
-        if (glow) { ctx.shadowColor = p.color; ctx.shadowBlur = p.kind === 'burst' ? 12 : 7; }
         switch (p.shape) {
           case 'petal': {
             ctx.globalAlpha = alpha;
@@ -1486,6 +1797,8 @@
         }
         ctx.restore();
       }
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
     }
   }
 
@@ -1609,7 +1922,7 @@
     'puzzleModal', 'puzzlePlayView', 'revealView', 'puzzleCloseBtn', 'puzzleGrid', 'puzzleFlash',
     'puzzleCounter', 'puzzleEyebrow', 'puzzleTitle', 'puzzleLead', 'puzzleReward', 'hintBtn', 'puzzleLaterBtn',
     'revealImg', 'revealStamp', 'revealEyebrow', 'revealKicker', 'revealName', 'revealDesc', 'revealLevelChip', 'revealBtn', 'revealNote',
-    'galleryModal', 'galleryCloseBtn', 'galleryGrid', 'gallerySub', 'resetBtn', 'resetLabel',
+    'galleryModal', 'galleryCloseBtn', 'galleryGrid', 'galleryFilters', 'gallerySub', 'resetBtn', 'resetLabel',
     'howModal', 'howCloseBtn', 'howOkBtn',
     'levelMax', 'lookTotal', 'cardStamp', 'tapHintText', 'inspectBtn',
     'lookModal', 'lookCloseBtn', 'lookViewerImg', 'lookPrevBtn', 'lookNextBtn',
@@ -1660,21 +1973,30 @@
       setTimeout(() => card.classList.remove('just-bought'), 480);
     });
 
-    // Timeline
+    // Timeline (11 milestone nodes: legacy look + optional new star)
     els.timeline.addEventListener('click', (e) => {
       const node = e.target.closest('.journey-node');
       if (!node) return;
       const idx = Number(node.dataset.look);
       if (idx < state.unlocked) {
-        if (idx !== state.activeLook) {
+        const isCurrentNewStar = state.activeLook >= LEGACY_LOOK_COUNT &&
+          NEW_CHARACTER_DEFS[Math.floor((state.activeLook - LEGACY_LOOK_COUNT) / LOOKS_PER_NEW_CHAR)].unlockLevel === (idx === 0 ? 1 : idx * 10);
+        if (idx !== state.activeLook && !isCurrentNewStar) {
           setActiveLook(idx);
         } else {
           showToast('Этот образ уже на сцене', 'i-spark');
         }
-      } else if (state.pendingPuzzle && idx === pendingLookIndex()) {
+      } else if (state.pendingPuzzle && idx === Math.floor(state.level / 10)) {
         openPuzzle();
       } else {
-        showToast(`Следующий образ откроется на ${idx * 10} уровне. Продолжай выступать!`, 'i-lock');
+        const level = idx === 0 ? 1 : idx * 10;
+        const newChar = newCharForLevel(level);
+        showToast(
+          newChar
+            ? `На ${level} уровне откроются образ и новая звезда ${newChar.name} (6 образов). Продолжай выступать!`
+            : `Следующий образ откроется на ${level} уровне. Продолжай выступать!`,
+          'i-lock'
+        );
       }
     });
 
@@ -1719,19 +2041,29 @@
       onTileClick(Number(tile.dataset.pos));
     });
 
-    // Gallery items
+    // Gallery filters & items
+    if (els.galleryFilters) {
+      els.galleryFilters.addEventListener('click', (e) => {
+        const btn = e.target.closest('.gallery-filter');
+        if (!btn) return;
+        ui.galleryFilter = btn.dataset.filter || 'all';
+        renderGallery();
+        Sound.select();
+      });
+    }
     els.galleryGrid.addEventListener('click', (e) => {
       const item = e.target.closest('.gallery-item');
       if (!item) return;
       const idx = Number(item.dataset.gallery);
-      if (idx < state.unlocked) {
+      const look = LOOKS[idx];
+      if (isLookUnlocked(idx)) {
         closeModal('galleryModal');
         setTimeout(() => { if (!anyModalOpen()) openLookViewer(idx); }, 170);
-      } else if (state.pendingPuzzle && idx === pendingLookIndex()) {
+      } else if (state.pendingPuzzle && isPendingLook(idx)) {
         closeModal('galleryModal');
         setTimeout(() => { if (state.pendingPuzzle && !anyModalOpen()) openPuzzle(); }, 240);
-      } else {
-        showToast(`Образ откроется на ${idx * 10} уровне — продолжай выступать!`, 'i-lock');
+      } else if (look) {
+        showToast(`Образ «${look.name}» откроется на ${look.level} уровне — продолжай выступать!`, 'i-lock');
       }
     });
 
@@ -1813,9 +2145,9 @@
     if (confetti) confetti.update(dt);
     uiAcc += dt;
     saveAcc += dt;
-    if (uiAcc >= 0.07) {
+    if (uiAcc >= 0.09) {
       uiAcc = 0;
-      refreshUI();
+      if (!paused) refreshUI();
     }
     if (saveAcc >= 3) {
       saveAcc = 0;
