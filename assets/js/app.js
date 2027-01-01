@@ -5,8 +5,9 @@
   'use strict';
 
   const SAVE_KEY = 'hoshi-dream-save-v2';
-  const MAX_LEVEL = 60;
-  const TOTAL_LOOKS = 7;
+  const MAX_LEVEL = 100;
+  const TOTAL_LOOKS = 11;
+  const ALL_STARS = 'Хоси, Мидзуки, Кагуя, Хината и Асука';
   const FEVER_MS = 8000;
   const FEVER_MULT = 3;
   const FEVER_NEED = 100;
@@ -18,53 +19,81 @@
   /* ───────────── Looks ───────────── */
   const LOOKS = [
     {
-      name: 'Первый луч', kicker: 'Дебют', level: 1,
-      desc: 'Белоснежное платье, сакура и первый выход на сцену — с этой песни всё началось.',
+      name: 'Первый луч', kicker: 'Дебют', level: 1, char: 'Хоси', charRole: 'Главная звезда',
+      desc: 'Белоснежный корсет, воздушная мини-юбка и сакура — первый выход на сцену, с которого всё началось.',
       img: 'assets/looks/look-1.webp',
-      alt: 'Хоси в бело-розовом дебютном платье на фоне цветущей сакуры',
+      alt: 'Хоси в бело-розовом дебютном корсете с мини-юбкой и чулками на фоне цветущей сакуры, в полный рост',
       particle: 'sakura', sparks: ['#ffd0e6', '#ffb3d4', '#fff1f8', '#ffd37e', '#f7a8ff'],
     },
     {
-      name: 'Мятный бриз', kicker: 'Летний образ', level: 10,
-      desc: 'Морская свежесть, шёлк и цветок гибискуса — как первый день каникул.',
+      name: 'Мятный бриз', kicker: 'Летний образ', level: 10, char: 'Хоси', charRole: 'Главная звезда',
+      desc: 'Мятный топ, воздушная юбка и гибискус — морской бриз, солнце и пузырьки на сцене.',
       img: 'assets/looks/look-2.webp',
-      alt: 'Хоси в мятно-бирюзовом летнем платье на фоне моря, неба и пузырьков',
+      alt: 'Хоси в мятно-бирюзовом летнем топе и короткой юбке на фоне моря и неба, в полный рост',
       particle: 'bubbles', sparks: ['#9af4ea', '#e0fdff', '#62d9ee', '#fff2b8', '#ffffff'],
     },
     {
-      name: 'Алый закат', kicker: 'Осенний образ', level: 20,
-      desc: 'Алое платье с золотом, клёны и огни бумажных фонариков в закатном небе.',
+      name: 'Алый закат', kicker: 'Осенний образ', level: 20, char: 'Хоси', charRole: 'Главная звезда',
+      desc: 'Алый корсет, золотая вышивка и высокий разрез — закат, клёны и огни бумажных фонариков.',
       img: 'assets/looks/look-3.webp',
-      alt: 'Хоси в алом готическом платье с золотой вышивкой на фоне клёнов и фонариков',
+      alt: 'Хоси в алом корсете с золотой вышивкой и юбке с высоким разрезом на фоне клёнов и фонариков, в полный рост',
       particle: 'leaves', sparks: ['#ff8a5c', '#ffc857', '#ff5c5c', '#ffe0a3', '#ff9f43'],
     },
     {
-      name: 'Лунная жрица', kicker: 'Ночной образ', level: 30,
-      desc: 'Звёздная кимоно-мантия под огромной луной — тихая магия полуночи.',
+      name: 'Лунная жрица', kicker: 'Ночной образ', level: 30, char: 'Хоси', charRole: 'Главная звезда',
+      desc: 'Тёмно-синий наряд жрицы луны с открытой спиной и шлейфом звёзд — тихая магия полуночи.',
       img: 'assets/looks/look-4.webp',
-      alt: 'Хоси в тёмно-синем звёздном наряде жрицы луны под огромной светящейся луной',
+      alt: 'Хоси в тёмно-синем звёздном наряде жрицы луны с разрезом и шлейфом под огромной луной, в полный рост',
       particle: 'stars', sparks: ['#b7c4ff', '#e7ecff', '#879bff', '#fff3c4', '#ffffff'],
     },
     {
-      name: 'Сладкая мечта', kicker: 'Сахарный образ', level: 40,
-      desc: 'Лавандовое платье, облака, ягоды и сладости — сон, в котором хочется остаться.',
+      name: 'Сладкая мечта', kicker: 'Сахарный образ', level: 40, char: 'Хоси', charRole: 'Главная звезда',
+      desc: 'Лавандовый корсет, пачка из тюля и сладости — сон, в котором хочется остаться.',
       img: 'assets/looks/look-5.webp',
-      alt: 'Хоси в лавандово-розовом платье принцессы среди облаков, ягод и сладостей',
+      alt: 'Хоси в лавандово-розовом корсете и пачке среди облаков, ягод и сладостей, в полный рост',
       particle: 'dream', sparks: ['#e2b8ff', '#ffb8dc', '#fff0c9', '#c6b0ff', '#ffffff'],
     },
     {
-      name: 'Неоновая дива', kicker: 'Кибер-образ', level: 50,
-      desc: 'Голограммы, лазеры и дерзкий техно-образ из будущего, где сцена — целая вселенная.',
+      name: 'Неоновая дива', kicker: 'Кибер-образ', level: 50, char: 'Хоси', charRole: 'Главная звезда',
+      desc: 'Голограммы, лазеры и дерзкий техно-костюм из будущего, где сцена — целая вселенная.',
       img: 'assets/looks/look-6.webp',
-      alt: 'Хоси в футуристичном неоновом наряде на киберпанк-сцене с лазерами',
+      alt: 'Хоси в футуристичном неоновом костюме с голографическими вставками на киберпанк-сцене, в полный рост',
       particle: 'neon', sparks: ['#ff7cf0', '#5af0ff', '#a58bff', '#ffffff', '#ffb0f7'],
     },
     {
-      name: 'Золотая легенда', kicker: 'Гранд-финал', level: 60,
-      desc: 'Корона, крылья из света и золотое сияние — Хоси становится настоящей звездой.',
+      name: 'Золотая легенда', kicker: 'Золотой образ', level: 60, char: 'Хоси', charRole: 'Главная звезда',
+      desc: 'Корона, крылья из света и золотое сияние — Хоси становится настоящей звездой сцены.',
       img: 'assets/looks/look-7.webp',
-      alt: 'Хоси в белом с золотом платье богини, с короной и крыльями из света',
+      alt: 'Хоси в белом с золотом платье богини с высоким разрезом, короной и крыльями из света, в полный рост',
       particle: 'gold', sparks: ['#ffe39a', '#fff6d8', '#ffc75a', '#fff0b8', '#ffb45c'],
+    },
+    {
+      name: 'Хрустальная сирена', kicker: 'Ледяной образ', level: 70, char: 'Мидзуки', charRole: 'Ледяная сирена',
+      desc: 'Серебряный хвост, кристальный корсет и полярное сияние — Мидзуки замораживает сцену.',
+      img: 'assets/looks/look-8.webp',
+      alt: 'Мидзуки с серебристо-голубым хвостом в белом кристальном костюме на ледяной сцене, в полный рост',
+      particle: 'snow', sparks: ['#bff4ff', '#ffffff', '#76c9ff', '#b8a6ff', '#e8fbff'],
+    },
+    {
+      name: 'Багровая королева', kicker: 'Готический образ', level: 80, char: 'Кагуя', charRole: 'Полуночная королева',
+      desc: 'Чёрный корсет, алое кружево и полумесяц — Кагуя правит балом теней и багровых лилий.',
+      img: 'assets/looks/look-9.webp',
+      alt: 'Кагуя с длинными чёрными волосами в чёрно-красном готическом корсете и юбке с разрезом, в полный рост',
+      particle: 'ember', sparks: ['#ff4d75', '#c89bff', '#ff9ab5', '#ffe0a3', '#7d3cff'],
+    },
+    {
+      name: 'Солнечный разряд', kicker: 'Спортивный образ', level: 90, char: 'Хината', charRole: 'Солнечная комета',
+      desc: 'Бирюзовый топ, оранжевые шорты и куртка с плеча — Хината зажигает летние улицы.',
+      img: 'assets/looks/look-10.webp',
+      alt: 'Хината с короткими мятными волосами в бирюзовом топе, оранжевых шортах и куртке на городской сцене, в полный рост',
+      particle: 'solar', sparks: ['#3ce8c8', '#ffb347', '#ff7a3d', '#fff3a8', '#ffffff'],
+    },
+    {
+      name: 'Империя феникса', kicker: 'Гранд-финал', level: 100, char: 'Асука', charRole: 'Королева сцены',
+      desc: 'Золото, алый шёлк и крылья феникса — Асука зажигает главный финал звёздной сцены.',
+      img: 'assets/looks/look-11.webp',
+      alt: 'Асука с огненно-рыжими волосами в красно-золотом костюме с крыльями феникса на финальной сцене, в полный рост',
+      particle: 'fire', sparks: ['#ffb347', '#ff5a36', '#ffe08a', '#ff8a3d', '#fff3c4'],
     },
   ];
 
@@ -312,6 +341,7 @@
     lastLevelToast: 0, lastSaved: 0,
     resetArmed: false, resetTimer: null,
     modalStack: [],
+    viewerIndex: 0,
   };
   const els = {};
   const C_FEVER = 2 * Math.PI * 31;
@@ -484,7 +514,7 @@
       const check = unlocked && !active ? `<span class="node-check">${icon('i-check')}</span>` : '';
       const label = pending ? 'Пазл!' : (isNext ? 'образ' : levelText);
       const aria = unlocked
-        ? `Образ ${pad2(i + 1)}: ${look.name}${active ? ' — сейчас на сцене' : ''}`
+        ? `Образ ${pad2(i + 1)}: ${look.name}, ${look.char}${active ? ' — сейчас на сцене' : ''}`
         : pending
           ? `Собери пазл и получи образ ${pad2(i + 1)}`
           : `Образ ${pad2(i + 1)} откроется на ${i === 1 ? '10' : i * 10} уровне`;
@@ -505,6 +535,8 @@
     const fever = feverActive();
 
     setText(els.levelNum, String(state.level));
+    if (els.levelMax) setText(els.levelMax, `/ ${MAX_LEVEL}`);
+    if (els.lookTotal) setText(els.lookTotal, `/ ${pad2(TOTAL_LOOKS)}`);
     setText(els.walletValue, fmtInt(state.wallet));
     setText(els.incomeRate, fmtRate(autoRateNow()));
     setText(els.galleryCount, `${state.unlocked}/${TOTAL_LOOKS}`);
@@ -514,7 +546,7 @@
     if (pending) {
       pct = 1; pLabel = 'Пазл ждёт решения'; pText = 'Пора открыть образ!';
     } else if (completed || state.level >= MAX_LEVEL) {
-      pct = 1; pLabel = 'Гранд-финал'; pText = '60 / 60';
+      pct = 1; pLabel = 'Гранд-финал'; pText = `${MAX_LEVEL} / ${MAX_LEVEL}`;
     } else {
       pct = clamp(state.progress / goal, 0, 1);
       pLabel = `До ${state.level + 1} уровня`;
@@ -531,7 +563,7 @@
     if (pending) {
       note = `<b>Пазл ждёт решения!</b> Собери образ «${LOOKS[pendingLookIndex()].name}» — и он твой.`;
     } else if (completed || state.level >= MAX_LEVEL) {
-      note = '<b>Все 7 образов открыты!</b> Ты — легенда сцены. Бис на бис!';
+      note = `<b>Все ${TOTAL_LOOKS} образов открыты!</b> ${ALL_STARS} — легенды сцены. Бис на бис!`;
     } else {
       const nextL = nextMilestoneLevel();
       const away = Math.max(1, nextL - state.level);
@@ -611,8 +643,10 @@
     const instant = !!opts.instant;
     document.body.dataset.look = String(index);
     setText(els.lookNumber, pad2(index + 1));
-    setText(els.lookKicker, look.kicker);
+    setText(els.lookKicker, `${look.char} · ${look.kicker}`);
     setText(els.lookName, look.name);
+    if (els.cardStamp) setText(els.cardStamp, look.char.toUpperCase());
+    if (els.tapHintText) setText(els.tapHintText, `Нажми на ${look.char}`);
     setText(els.lookDesc, look.desc);
 
     const token = ++ui.lookToken;
@@ -646,7 +680,7 @@
         }
       }
     }
-    els.portraitCard.setAttribute('aria-label', `${look.name} — образ Хоси. Нажми, чтобы выступить и получить сияние`);
+    els.portraitCard.setAttribute('aria-label', `${look.char} — ${look.name}. Нажми, чтобы выступить и получить сияние`);
     if (ambient) {
       ambient.setTheme(look);
       if (!instant) ambient.burst(window.innerWidth * 0.42, window.innerHeight * 0.42, { count: 24, power: 1.1, colors: look.sparks });
@@ -667,6 +701,47 @@
     Sound.switchLook();
     showToast(`Образ «${LOOKS[index].name}» на сцене!`, 'i-spark');
     return true;
+  }
+
+  /* ───────────── Full-body look viewer ───────────── */
+  function renderViewer(index) {
+    const look = LOOKS[index];
+    if (!look) return;
+    ui.viewerIndex = index;
+    els.lookViewerImg.src = look.img;
+    els.lookViewerImg.alt = look.alt;
+    setText(els.viewerEyebrow, `ОБРАЗ ${pad2(index + 1)} / ${pad2(TOTAL_LOOKS)} · ${look.char.toUpperCase()}`);
+    setText(els.viewerKicker, look.kicker);
+    setText(els.viewerName, look.name);
+    setText(els.viewerDesc, look.desc);
+    setText(els.viewerCharPill, look.char);
+    setText(els.viewerRoleChip, look.charRole);
+    setText(els.viewerLevelChip, index === 0 ? 'Уровень 1' : `Уровень ${index * 10}`);
+    const isActive = index === state.activeLook;
+    els.viewerApplyBtn.disabled = isActive;
+    els.viewerApplyBtn.innerHTML = isActive
+      ? `${icon('i-check')} Уже на сцене`
+      : `Надеть на сцену ${icon('i-arrow')}`;
+    const many = state.unlocked > 1;
+    els.lookPrevBtn.hidden = !many;
+    els.lookNextBtn.hidden = !many;
+    els.viewerHint.textContent = many
+      ? 'Листай стрелками или клавишами ← →, чтобы рассмотреть другие открытые образы.'
+      : 'Новые образы и звёзды откроются на следующих рубежах — продолжай выступать!';
+  }
+  function openLookViewer(index) {
+    if (!els.lookModal) return;
+    const idx = clamp(Math.round(Number(index) || 0), 0, state.unlocked - 1);
+    renderViewer(idx);
+    openModal('lookModal', '#lookCloseBtn');
+    Sound.select();
+  }
+  function stepViewer(dir) {
+    if (state.unlocked <= 1) return;
+    const cur = clamp(Number.isInteger(ui.viewerIndex) ? ui.viewerIndex : state.activeLook, 0, state.unlocked - 1);
+    const next = (cur + dir + state.unlocked) % state.unlocked;
+    renderViewer(next);
+    Sound.switchLook();
   }
 
   /* ───────────── Modals ───────────── */
@@ -707,6 +782,7 @@
       }
     } else if (top === 'galleryModal') closeModal('galleryModal');
     else if (top === 'howModal') closeModal('howModal');
+    else if (top === 'lookModal') closeModal('lookModal');
   }
 
   /* ───────────── Gallery ───────────── */
@@ -716,7 +792,7 @@
     els.gallerySub.textContent = state.pendingPuzzle
       ? `Пазл ждёт решения! Собери образ «${LOOKS[pendingIndex].name}», чтобы продолжить путь.`
       : state.completed
-        ? 'Все 7 образов открыты! Ты прошла путь от дебюта до Золотой легенды.'
+        ? `Все ${TOTAL_LOOKS} образов открыты! ${ALL_STARS} — легенды сцены.`
         : `Открыто ${state.unlocked} из ${TOTAL_LOOKS} образов. Новый образ — на каждом десятом уровне!`;
 
     els.galleryGrid.innerHTML = LOOKS.map((look, i) => {
@@ -725,16 +801,16 @@
       const pending = pendingIndex === i;
       const num = `Образ ${pad2(i + 1)}`;
       if (unlocked) {
-        return `<button class="gallery-item unlocked${active ? ' active' : ''}" type="button" data-gallery="${i}" aria-label="${num}: ${look.name}${active ? ' — сейчас на сцене' : '. Надеть образ'}">
+        return `<button class="gallery-item unlocked${active ? ' active' : ''}" type="button" data-gallery="${i}" aria-label="${num}: ${look.name}, ${look.char}${active ? ' — сейчас на сцене' : '. Рассмотреть в полный рост'}">
           <img src="${look.img}" alt="" loading="lazy" draggable="false">
           <span class="gallery-shade"></span>
           <span class="gallery-num">${num}</span>
           ${active ? `<span class="gallery-state">${icon('i-check')}</span>` : ''}
           <span class="gallery-body">
-            <span class="gallery-kicker">${look.kicker}</span>
+            <span class="gallery-kicker">${look.char} · ${look.kicker}</span>
             <strong class="gallery-name">${look.name}</strong>
             <span class="gallery-desc">${look.desc}</span>
-            <span class="gallery-action">${active ? 'На сцене' : 'Надеть образ'}</span>
+            <span class="gallery-action">${active ? 'На сцене · смотреть' : 'Весь рост'}</span>
           </span>
         </button>`;
       }
@@ -789,6 +865,8 @@
     closeModal('puzzleModal');
     closeModal('galleryModal');
     closeModal('howModal');
+    closeModal('lookModal');
+    ui.viewerIndex = 0;
     document.body.classList.remove('fever', 'modal-open');
     if (els.revealView) els.revealView.hidden = true;
     if (els.puzzlePlayView) els.puzzlePlayView.hidden = false;
@@ -867,8 +945,8 @@
     ui.puzzle = p;
 
     setText(els.puzzleEyebrow, isFinal ? 'ЛЁГКИЙ ПАЗЛ · 2 × 2 · ГРАНД-ФИНАЛ' : `ЛЁГКИЙ ПАЗЛ · 2 × 2 · УРОВЕНЬ ${state.level}`);
-    setText(els.puzzleTitle, isFinal ? 'Собери Золотую легенду' : 'Собери новый образ');
-    els.puzzleLead.innerHTML = `Хоси готовит новый образ <b>«${look.name}»</b>. Две детали картинки перепутаны местами — поменяй их, и награда твоя!`;
+    setText(els.puzzleTitle, isFinal ? 'Собери гранд-финал' : 'Собери новый образ');
+    els.puzzleLead.innerHTML = `${look.char} примеряет новый образ <b>«${look.name}»</b>. Две детали картинки перепутаны местами — поменяй их, и награда твоя!`;
     setText(els.puzzleReward, `Образ «${look.name}»`);
     els.puzzlePlayView.hidden = false;
     els.revealView.hidden = true;
@@ -960,14 +1038,14 @@
     els.revealImg.src = look.img;
     els.revealImg.alt = look.alt;
     setText(els.revealEyebrow, isFinal ? 'ПАЗЛ СОБРАН · ГРАНД-ФИНАЛ' : `ПАЗЛ СОБРАН · УРОВЕНЬ ${state.level}`);
-    setText(els.revealKicker, look.kicker);
+    setText(els.revealKicker, `${look.char} · ${look.kicker}`);
     setText(els.revealName, look.name);
     setText(els.revealDesc, look.desc);
-    setText(els.revealStamp, `Образ ${pad2(p.lookIndex + 1)} / 0${TOTAL_LOOKS}`);
-    setText(els.revealLevelChip, isFinal ? '60 уровень · все образы открыты' : `${state.level} уровень достигнут`);
+    setText(els.revealStamp, `Образ ${pad2(p.lookIndex + 1)} / ${pad2(TOTAL_LOOKS)}`);
+    setText(els.revealLevelChip, isFinal ? `${MAX_LEVEL} уровень · все образы открыты` : `${state.level} уровень достигнут`);
     setText(els.revealNote, isFinal
-      ? 'Все семь образов открыты! Хоси — настоящая легенда сцены.'
-      : `Образ ${pad2(p.lookIndex + 1)} из 0${TOTAL_LOOKS} · бонус +25% к сиянию уже действует!`);
+      ? `Все ${TOTAL_LOOKS} образов открыты! ${ALL_STARS} — настоящие легенды сцены.`
+      : `Образ ${pad2(p.lookIndex + 1)} из ${pad2(TOTAL_LOOKS)} · бонус +25% к сиянию уже действует!`);
     els.revealBtn.innerHTML = (isFinal ? 'Зажечь гранд-финал ' : 'На сцену ') + icon('i-arrow');
     p.revealShown = true;
     const card = els.puzzleModal.querySelector('.puzzle-card');
@@ -987,13 +1065,13 @@
     els.puzzlePlayView.hidden = false;
     els.revealView.classList.remove('is-final');
     showToast(
-      isFinal ? 'Гранд-финал! Все 7 образов открыты. Хоси — легенда сцены!' : `Новый образ «${name}» уже на сцене! +25% к сиянию.`,
+      isFinal ? `Гранд-финал! Все ${TOTAL_LOOKS} образов открыты. ${ALL_STARS} — легенды сцены!` : `Новый образ «${name}» уже на сцене! +25% к сиянию.`,
       isFinal ? 'i-star' : 'i-spark', 'gold', isFinal ? 4200 : 3200
     );
     if (window.innerWidth <= 900) window.scrollTo({ top: 0, behavior: 'smooth' });
     refreshUI();
     saveState();
-    if (isFinal && ambient) ambient.burst(window.innerWidth * 0.42, window.innerHeight * 0.42, { count: 38, power: 1.35, colors: LOOKS[6].sparks });
+    if (isFinal && ambient) ambient.burst(window.innerWidth * 0.42, window.innerHeight * 0.42, { count: 38, power: 1.35, colors: LOOKS[TOTAL_LOOKS - 1].sparks });
   }
   function closePuzzle() {
     const p = ui.puzzle;
@@ -1074,8 +1152,8 @@
     saveState();
     const isFinal = lookIndex === TOTAL_LOOKS - 1;
     const text = isFinal
-      ? `Уровень 60! Гранд-финал совсем рядом — собери образ «${look.name}»!`
-      : `Уровень ${state.level}! Хоси готовит образ «${look.name}» — реши лёгкий пазл 2×2.`;
+      ? `Уровень ${MAX_LEVEL}! Гранд-финал совсем рядом — собери образ «${look.name}»!`
+      : `Уровень ${state.level}! ${look.char} готовит образ «${look.name}» — реши лёгкий пазл 2×2.`;
     showToast(text, 'i-puzzle', 'gold', 4400);
     clearTimeout(ui.puzzleTimer);
     ui.puzzleTimer = setTimeout(() => {
@@ -1205,6 +1283,10 @@
     dream:   { shapes: ['heart', 'bubble', 'heart', 'star'], dir: 'rise', minSize: 5, maxSize: 12, vmin: 14, vmax: 34, driftMin: -5, driftMax: 5, rot: 0.35, count: 24, minAlpha: 0.3, maxAlpha: 0.72, swayMin: 4, swayMax: 12 },
     neon:    { shapes: ['shard', 'star', 'shard', 'shard'], dir: 'fall', minSize: 4, maxSize: 9, vmin: 70, vmax: 150, driftMin: -12, driftMax: 2, rot: 0.25, count: 24, minAlpha: 0.42, maxAlpha: 0.86, swayMin: 0, swayMax: 4 },
     gold:    { shapes: ['star', 'diamond', 'dust', 'star'], dir: 'rise', minSize: 2.5, maxSize: 8, vmin: 10, vmax: 36, driftMin: -4, driftMax: 4, rot: 0.3, count: 36, minAlpha: 0.32, maxAlpha: 0.95, swayMin: 4, swayMax: 12 },
+    snow:    { shapes: ['star', 'dust', 'diamond', 'star'], dir: 'fall', minSize: 3, maxSize: 9, vmin: 20, vmax: 48, driftMin: -10, driftMax: 10, rot: 0.7, count: 34, minAlpha: 0.34, maxAlpha: 0.9, swayMin: 8, swayMax: 22 },
+    ember:   { shapes: ['dust', 'diamond', 'star'], dir: 'rise', minSize: 2.5, maxSize: 7, vmin: 12, vmax: 38, driftMin: -8, driftMax: 8, rot: 0.5, count: 34, minAlpha: 0.3, maxAlpha: 0.92, swayMin: 6, swayMax: 18 },
+    solar:   { shapes: ['star', 'dust', 'diamond', 'star'], dir: 'rise', minSize: 2.5, maxSize: 8, vmin: 16, vmax: 44, driftMin: -9, driftMax: 9, rot: 0.4, count: 32, minAlpha: 0.32, maxAlpha: 0.94, swayMin: 6, swayMax: 18 },
+    fire:    { shapes: ['diamond', 'dust', 'star', 'dust'], dir: 'rise', minSize: 2.5, maxSize: 8, vmin: 16, vmax: 46, driftMin: -10, driftMax: 10, rot: 0.45, count: 38, minAlpha: 0.32, maxAlpha: 0.95, swayMin: 6, swayMax: 20 },
   };
   class AmbientField {
     constructor(canvas) {
@@ -1316,7 +1398,7 @@
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-      const lightMode = this.modeName === 'stars' || this.modeName === 'neon' || this.modeName === 'gold';
+      const lightMode = ['stars', 'neon', 'gold', 'snow', 'ember', 'solar', 'fire'].includes(this.modeName);
       for (const p of this.parts) {
         const s = p.size;
         let alpha = p.alpha;
@@ -1529,6 +1611,10 @@
     'revealImg', 'revealStamp', 'revealEyebrow', 'revealKicker', 'revealName', 'revealDesc', 'revealLevelChip', 'revealBtn', 'revealNote',
     'galleryModal', 'galleryCloseBtn', 'galleryGrid', 'gallerySub', 'resetBtn', 'resetLabel',
     'howModal', 'howCloseBtn', 'howOkBtn',
+    'levelMax', 'lookTotal', 'cardStamp', 'tapHintText', 'inspectBtn',
+    'lookModal', 'lookCloseBtn', 'lookViewerImg', 'lookPrevBtn', 'lookNextBtn',
+    'viewerEyebrow', 'viewerKicker', 'viewerName', 'viewerDesc', 'viewerCharPill',
+    'viewerRoleChip', 'viewerLevelChip', 'viewerApplyBtn', 'viewerHint',
   ];
   function cacheEls() {
     ELEMENT_IDS.forEach((id) => { els[id] = $(id); });
@@ -1548,11 +1634,17 @@
     // Stage & main button
     els.portraitCard.addEventListener('click', (e) => handleStageClick(e, true));
     els.portraitCard.addEventListener('keydown', (e) => {
+      if (e.target !== els.portraitCard) return;
       if ((e.code === 'Space' || e.key === 'Enter') && !e.repeat) {
         e.preventDefault();
         handleStageClick({ clientX: 0, clientY: 0 }, true);
       }
     });
+    els.inspectBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openLookViewer(state.activeLook);
+    });
+    els.inspectBtn.addEventListener('keydown', (e) => e.stopPropagation());
     els.clickBtn.addEventListener('click', (e) => handleStageClick(e, false));
     els.feverBtn.addEventListener('click', activateFever);
 
@@ -1601,6 +1693,15 @@
     els.howCloseBtn.addEventListener('click', () => closeModal('howModal'));
     els.howOkBtn.addEventListener('click', () => { closeModal('howModal'); Sound.click(0, false); });
     els.galleryCloseBtn.addEventListener('click', () => closeModal('galleryModal'));
+    els.lookCloseBtn.addEventListener('click', () => closeModal('lookModal'));
+    els.lookPrevBtn.addEventListener('click', () => stepViewer(-1));
+    els.lookNextBtn.addEventListener('click', () => stepViewer(1));
+    els.viewerApplyBtn.addEventListener('click', () => {
+      const idx = ui.viewerIndex;
+      if (idx === state.activeLook) return;
+      if (setActiveLook(idx)) renderViewer(idx);
+    });
+    els.lookViewerImg.addEventListener('error', () => { els.lookViewerImg.alt = 'Не удалось загрузить изображение образа'; });
     els.resetBtn.addEventListener('click', armReset);
     els.puzzleCloseBtn.addEventListener('click', () => {
       if (ui.puzzle && ui.puzzle.solved) {
@@ -1624,12 +1725,8 @@
       if (!item) return;
       const idx = Number(item.dataset.gallery);
       if (idx < state.unlocked) {
-        if (idx === state.activeLook) {
-          showToast('Этот образ уже на сцене', 'i-spark');
-          return;
-        }
         closeModal('galleryModal');
-        setActiveLook(idx);
+        setTimeout(() => { if (!anyModalOpen()) openLookViewer(idx); }, 170);
       } else if (state.pendingPuzzle && idx === pendingLookIndex()) {
         closeModal('galleryModal');
         setTimeout(() => { if (state.pendingPuzzle && !anyModalOpen()) openPuzzle(); }, 240);
@@ -1642,7 +1739,7 @@
     [['puzzleModal', () => {
       if (ui.puzzle && ui.puzzle.solved) { if (ui.puzzle.revealShown) closeReveal(); }
       else closePuzzle();
-    }], ['galleryModal', () => closeModal('galleryModal')], ['howModal', () => closeModal('howModal')]].forEach(([id, action]) => {
+    }], ['galleryModal', () => closeModal('galleryModal')], ['howModal', () => closeModal('howModal')], ['lookModal', () => closeModal('lookModal')]].forEach(([id, action]) => {
       const modal = $(id);
       let downOnBackdrop = false;
       modal.addEventListener('mousedown', (e) => { downOnBackdrop = e.target === modal; });
@@ -1658,7 +1755,14 @@
         if (anyModalOpen()) { e.preventDefault(); closeTopModal(); }
         return;
       }
-      if (anyModalOpen()) return;
+      if (anyModalOpen()) {
+        const top = ui.modalStack[ui.modalStack.length - 1];
+        if (top === 'lookModal' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+          e.preventDefault();
+          stepViewer(e.key === 'ArrowLeft' ? -1 : 1);
+        }
+        return;
+      }
       if (e.code === 'Space' && !e.repeat) {
         const target = e.target;
         const interactive = target && target.closest && target.closest('button, a, input, textarea, select, [role="button"]');
