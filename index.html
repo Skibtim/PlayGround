@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>HOSHI DREAM — клик-идол: зажги свою звезду</title>
-  <meta name="description" content="Клик-игра с аниме-идолами: выступай, прокачивай шоу, открывай новые образы и пять разных звёзд сцены каждые 10 уровней, решая очень лёгкий пазл.">
+  <meta name="description" content="Клик-игра с аниме-идолами: выступай, прокачивай шоу, открывай 41 образ и 10 звёзд сцены, включая пять новых персонажей с шестью образами, решая очень лёгкий пазл.">
   <meta name="theme-color" content="#100724">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -51,7 +51,7 @@
         <button class="pill-btn" id="galleryBtn" type="button" aria-label="Открыть гардероб образов">
           <svg class="icon"><use href="#i-gallery"/></svg>
           <span class="pill-label">Образы</span>
-          <b id="galleryCount">1/11</b>
+          <b id="galleryCount">1/41</b>
         </button>
       </div>
     </header>
@@ -74,7 +74,7 @@
           <div class="card-top">
             <span class="look-badge">
               <svg class="icon"><use href="#i-spark"/></svg>
-              <span>Образ</span> <b id="lookNumber">01</b><i id="lookTotal">/ 11</i>
+              <span>Образ</span> <b id="lookNumber">01</b><i id="lookTotal">/ 41</i>
             </span>
             <div class="card-chips">
               <span class="combo-chip" id="comboChip" hidden>Серия <b id="comboChipVal">×1.0</b></span>
@@ -252,7 +252,7 @@
         <div class="reveal-art">
           <div class="reveal-glow" aria-hidden="true"></div>
           <img id="revealImg" src="" alt="">
-          <span class="reveal-stamp" id="revealStamp">Образ 02 / 11</span>
+          <span class="reveal-stamp" id="revealStamp">Образ 02 / 41</span>
         </div>
         <div class="reveal-copy">
           <span class="eyebrow" id="revealEyebrow">ПАЗЛ СОБРАН · УРОВЕНЬ 10</span>
@@ -288,7 +288,7 @@
         </div>
       </div>
       <div class="viewer-copy">
-        <span class="eyebrow" id="viewerEyebrow">ОБРАЗ 01 / 11 · ХОСИ</span>
+        <span class="eyebrow" id="viewerEyebrow">ОБРАЗ 01 / 41 · ХОСИ</span>
         <span class="viewer-kicker" id="viewerKicker">Дебют</span>
         <h2 id="viewerName">Первый луч</h2>
         <p id="viewerDesc">Белоснежный корсет, воздушная мини-юбка и сакура — первый выход на сцену, с которого всё началось.</p>
@@ -313,9 +313,10 @@
           <span class="eyebrow">ГАРДЕРОБ ЗВЁЗД</span>
           <h2 id="galleryTitle">Звёздная коллекция</h2>
         </div>
-        <p id="gallerySub">Открыто 1 из 11 образов. Новый образ — на каждом десятом уровне!</p>
+        <p id="gallerySub">Открыто 1 из 41 образа. Десять звёзд, у каждой из пяти новых — по шесть образов.</p>
       </div>
-      <div class="gallery-grid" id="galleryGrid"><!-- built by app.js --></div>
+      <div class="gallery-filters" id="galleryFilters" role="tablist" aria-label="Фильтр по звёздам"><!-- built by app.js --></div>
+      <div class="gallery-collection" id="galleryGrid"><!-- built by app.js --></div>
       <div class="gallery-foot">
         <span>Прогресс сохраняется в этом браузере.</span>
         <button class="text-btn danger" id="resetBtn" type="button">
@@ -354,7 +355,7 @@
         </div>
       </div>
       <div class="how-foot">
-        <span class="how-tip"><kbd>Пробел</kbd> тоже вызывает идола на сцену. Нажми «Весь рост» на сцене, чтобы рассмотреть персонажа целиком. Всего 11 образов и 5 идолов, финал — на 100 уровне.</span>
+        <span class="how-tip"><kbd>Пробел</kbd> тоже вызывает идола на сцену. Нажми «Весь рост» на сцене, чтобы рассмотреть персонажа целиком. Всего 41 образ и 10 звёзд: пять новых звёзд по шесть образов. Финал — на 100 уровне.</span>
         <button class="btn primary" id="howOkBtn" type="button">Всё ясно!</button>
       </div>
     </div>
