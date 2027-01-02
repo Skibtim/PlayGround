@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   HOSHI DREAM — clicker idol game · v4 collection
+   HOSHI DREAM — clicker idol game · v5 collection
    10 stars × 10 looks = 100 looks
    ═══════════════════════════════════════════════════════════ */
 (() => {
@@ -10,8 +10,8 @@
     throw new Error('HOSHI DREAM: collection.js is not loaded');
   }
 
-  const SAVE_KEY = 'hoshi-dream-save-v4';
-  const LEGACY_SAVE_KEYS = ['hoshi-dream-save-v3', 'hoshi-dream-save-v2', 'hoshi-dream-save-v1', 'hoshi-dream-save'];
+  const SAVE_KEY = 'hoshi-dream-save-v5';
+  const LEGACY_SAVE_KEYS = ['hoshi-dream-save-v4', 'hoshi-dream-save-v3', 'hoshi-dream-save-v2', 'hoshi-dream-save-v1', 'hoshi-dream-save'];
   const LOOKS_PER_CHAR = 10;
   const TOTAL_LOOKS = COLLECTION.looks.length;
   const TOTAL_CHARS = COLLECTION.characters.length;
@@ -246,7 +246,7 @@
   /* ───────────── Game state ───────────── */
   function defaultState() {
     return {
-      v: 4,
+      v: 5,
       level: 1, progress: 0,
       wallet: 0, totalEarned: 0,
       unlocked: 1, activeLook: 0,
@@ -280,7 +280,7 @@
 
   function sanitizeState(raw) {
     const s = defaultState();
-    if (!raw || typeof raw !== 'object' || raw.v !== 4) return s;
+    if (!raw || typeof raw !== 'object' || raw.v !== 5) return s;
 
     s.level = clamp(intOr(raw.level, 1), 1, MAX_LEVEL);
     s.unlocked = clamp(intOr(raw.unlocked, 1), 1, TOTAL_LOOKS);
@@ -594,12 +594,13 @@
       if (pending) cls.push('is-pending');
       if (look.premium) cls.push('is-premium');
       const stateKey = unlocked ? 'u' : pending ? 'p' : 'l';
+      const tierLabel = look.intimacyLabel ? ` · ${look.intimacyLabel}` : '';
       const aria = unlocked
-        ? `Образ ${look.lookNo}: ${look.name}${active ? ' — сейчас на сцене' : '. Надеть на сцену'}`
+        ? `Образ ${look.lookNo}: ${look.name}${tierLabel}${active ? ' — сейчас на сцене' : '. Надеть на сцену'}`
         : pending
           ? `Образ ${look.lookNo}: ${look.name}. Пазл ждёт решения — нажми, чтобы собрать`
           : `Образ ${look.lookNo} откроется на ${look.unlockLevel} уровне`;
-      const title = unlocked ? look.name : pending ? `Пазл: ${look.name}` : `Откроется на ${look.unlockLevel} уровне`;
+      const title = unlocked ? `${look.name}${tierLabel}` : pending ? `Пазл: ${look.name}` : `Откроется на ${look.unlockLevel} уровне`;
       let inner;
       if (unlocked) inner = `<img src="${look.thumb}" alt="" loading="lazy" decoding="async" draggable="false"><span>${look.lookNo}</span>`;
       else inner = `<span>${pending ? icon('i-puzzle') : look.lookNo}</span>`;
@@ -791,6 +792,10 @@
     setText(els.lookKicker, `${look.char} · ${look.kicker}`);
     setText(els.lookName, look.name);
     setText(els.lookDesc, look.desc);
+    if (els.lookIntimacy) {
+      setText(els.lookIntimacy, look.intimacyShort || look.intimacyLabel || 'Образ');
+      els.lookIntimacy.dataset.tier = String(look.intimacy || 1);
+    }
     setText(els.cardStamp, (def.en || def.name).toUpperCase());
     setText(els.starDeckName, def.name);
     setText(els.starDeckRole, def.role);
@@ -875,6 +880,10 @@
     setText(els.viewerCharPill, look.char);
     setText(els.viewerRoleChip, look.charRole);
     setText(els.viewerLevelChip, `Уровень ${look.unlockLevel}`);
+    if (els.viewerIntimacyChip) {
+      setText(els.viewerIntimacyChip, look.intimacyShort || look.intimacyLabel || 'Образ');
+      els.viewerIntimacyChip.dataset.tier = String(look.intimacy || 1);
+    }
     const isActive = index === state.activeLook;
     els.viewerApplyBtn.disabled = isActive;
     els.viewerApplyBtn.innerHTML = isActive
@@ -1367,10 +1376,12 @@
     if (now - ui.lastLevelToast > 620) {
       ui.lastLevelToast = now;
       const look = LOOKS[clamp(state.level - 1, 0, TOTAL_LOOKS - 1)];
+      const stepUp = state.level === 3 || state.level === 6 || state.level === 9;
+      const stepNote = stepUp ? ` · наряд стал откровеннее: ${look.intimacyLabel.toLowerCase()}` : '';
       const text = gained > 1
-        ? `Уровень ${state.level}! +${gained} ${plural(gained, ['уровень', 'уровня', 'уровней'])} · образ «${look.name}»`
-        : `Уровень ${state.level}! Новый образ: «${look.name}» (${look.char})`;
-      showToast(text, 'i-spark');
+        ? `Уровень ${state.level}! +${gained} ${plural(gained, ['уровень', 'уровня', 'уровней'])} · образ «${look.name}»${stepNote}`
+        : `Уровень ${state.level}! Новый образ: «${look.name}» (${look.char})${stepNote}`;
+      showToast(text, 'i-spark', stepUp ? 'gold' : '', stepUp ? 3400 : 2600);
     }
     if (ambient && gained > 0) {
       const r = els.levelNum.getBoundingClientRect();
@@ -1865,7 +1876,7 @@
   /* ───────────── DOM cache & events ───────────── */
   const ELEMENT_IDS = [
     'fxCanvas', 'portraitCard', 'portraitImgs', 'portraitA', 'portraitB',
-    'lookNumber', 'lookKicker', 'lookName', 'lookDesc', 'comboChip', 'comboChipVal', 'inspectBtn',
+    'lookNumber', 'lookKicker', 'lookIntimacy', 'lookName', 'lookDesc', 'comboChip', 'comboChipVal', 'inspectBtn',
     'levelNum', 'incomeRate', 'progressLabel', 'progressText', 'progressTrack', 'progressFill',
     'progressStar', 'milestoneNote', 'walletValue', 'lookMultChip', 'feverChip',
     'clickBtn', 'clickTitle', 'clickSub', 'clickPowerStat', 'feverBtn', 'feverArc', 'feverLabel', 'feverPct',
@@ -1882,7 +1893,7 @@
     'starDeckName', 'starDeckRole', 'starDeckTheme', 'starDeckMood', 'starGalleryBtn', 'lookDots',
     'lookModal', 'lookCloseBtn', 'lookViewerImg', 'lookPrevBtn', 'lookNextBtn',
     'viewerEyebrow', 'viewerKicker', 'viewerName', 'viewerDesc', 'viewerCharPill',
-    'viewerRoleChip', 'viewerLevelChip', 'viewerApplyBtn', 'viewerHint',
+    'viewerRoleChip', 'viewerLevelChip', 'viewerIntimacyChip', 'viewerApplyBtn', 'viewerHint',
   ];
   function cacheEls() {
     ELEMENT_IDS.forEach((id) => { els[id] = $(id); });
@@ -2158,6 +2169,7 @@
     bindEvents();
     applyLook(state.activeLook, { instant: true });
     refreshUI(true);
+    saveState();
     if (state.pendingPuzzle) {
       setTimeout(() => {
         if (state.pendingPuzzle && !anyModalOpen()) {
