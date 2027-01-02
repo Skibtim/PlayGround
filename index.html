@@ -3,29 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>HOSHI DREAM — клик-идол: зажги свою звезду</title>
-  <meta name="description" content="Клик-игра с аниме-идолами: выступай, прокачивай шоу, открывай 41 образ и 10 звёзд сцены, включая пять новых персонажей с шестью образами, решая очень лёгкий пазл.">
-  <meta name="theme-color" content="#100724">
+  <title>HOSHI DREAM — звёздная клик-игра</title>
+  <meta name="description" content="HOSHI DREAM — яркая клик-игра о десяти звёздах сцены: собирай 100 образов, прокачивай шоу, зажигай овации и открывай новые истории.">
+  <meta name="theme-color" content="#0b0d1f">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/looks/look-1.webp" as="image" type="image/webp">
+  <link rel="preload" href="assets/looks/akira-01.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body data-look="0">
+<body data-char="akira" data-look="0">
 
-  <!-- ───────────── Ambient background ───────────── -->
+  <!-- ───────────── Starlight background ───────────── -->
   <div class="bg" id="bg" aria-hidden="true">
-    <div class="bg-gradient"></div>
-    <div class="aurora aurora-1"></div>
-    <div class="aurora aurora-2"></div>
-    <div class="aurora aurora-3"></div>
-    <div class="beams">
-      <span class="beam beam-1"></span>
-      <span class="beam beam-2"></span>
-      <span class="beam beam-3"></span>
-    </div>
-    <canvas id="ambientCanvas"></canvas>
-    <div class="bg-grain"></div>
+    <div class="bg-base"></div>
+    <div class="bg-glow bg-glow-a"></div>
+    <div class="bg-glow bg-glow-b"></div>
+    <div class="bg-stars"></div>
+    <div class="bg-lines"></div>
     <div class="bg-vignette"></div>
   </div>
 
@@ -34,11 +29,11 @@
     <header class="topbar">
       <a class="brand" href="./" aria-label="HOSHI DREAM — на главную">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="2 5"/><path d="M24 7l4.4 12.6L41 24l-12.6 4.4L24 41l-4.4-12.6L7 24l12.6-4.4z" fill="currentColor"/><circle cx="24" cy="24" r="4" fill="#1a0b35"/></svg>
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="2 5"/><path d="M24 7l4.4 12.6L41 24l-12.6 4.4L24 41l-4.4-12.6L7 24l12.6-4.4z" fill="currentColor"/><circle cx="24" cy="24" r="4" fill="#11132b"/></svg>
         </span>
         <span class="brand-copy">
           <strong>HOSHI <em>DREAM</em></strong>
-          <small>клик-идол · путь к звёздам</small>
+          <small>десять звёзд · сто образов</small>
         </span>
       </a>
       <div class="top-actions">
@@ -48,60 +43,71 @@
         <button class="icon-btn" id="soundBtn" type="button" aria-label="Выключить звук" title="Звук" aria-pressed="true">
           <svg class="icon"><use id="soundIconUse" href="#i-sound"/></svg>
         </button>
-        <button class="pill-btn" id="galleryBtn" type="button" aria-label="Открыть гардероб образов">
+        <button class="pill-btn" id="galleryBtn" type="button" aria-label="Открыть коллекцию образов">
           <svg class="icon"><use href="#i-gallery"/></svg>
-          <span class="pill-label">Образы</span>
-          <b id="galleryCount">1/41</b>
+          <span class="pill-label">Коллекция</span>
+          <b id="galleryCount">1/100</b>
         </button>
       </div>
     </header>
 
     <!-- ───────────── Game layout ───────────── -->
     <main class="layout">
-      <!-- Stage / portrait -->
-      <section class="stage-col" aria-label="Сцена идола">
-        <div class="stage-aura" aria-hidden="true"></div>
-        <div class="orbit orbit-1" aria-hidden="true"></div>
-        <div class="orbit orbit-2" aria-hidden="true"></div>
-        <div class="portrait-card" id="portraitCard" role="button" tabindex="0" aria-label="Хоси на сцене. Нажми, чтобы выступить и получить сияние">
+      <!-- Stage column -->
+      <section class="stage-col" aria-label="Сцена звезды">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <div class="portrait-card" id="portraitCard" role="button" tabindex="0" aria-label="Акира на сцене. Нажми, чтобы выступить и получить сияние">
           <div class="portrait-imgs" id="portraitImgs">
-            <img class="portrait-img is-active" id="portraitA" src="assets/looks/look-1.webp" alt="Хоси в бело-розовом дебютном корсете с мини-юбкой на цветущей сакуровой сцене" draggable="false">
-            <img class="portrait-img" id="portraitB" alt="" aria-hidden="true" draggable="false">
+            <img class="portrait-img is-active" id="portraitA" src="assets/looks/akira-01.webp" alt="Акира в расстёгнутой белой бомбер-куртке, спортивном топе и коротких шортах на неоновой ночной улице, в полный рост" draggable="false" decoding="async" fetchpriority="high">
+            <img class="portrait-img" id="portraitB" alt="" aria-hidden="true" draggable="false" decoding="async">
           </div>
           <div class="portrait-shade" aria-hidden="true"></div>
-          <div class="portrait-shine" aria-hidden="true"></div>
 
           <div class="card-top">
             <span class="look-badge">
               <svg class="icon"><use href="#i-spark"/></svg>
-              <span>Образ</span> <b id="lookNumber">01</b><i id="lookTotal">/ 41</i>
+              <span>Образ</span> <b id="lookNumber">01</b><i id="lookTotal">/ 100</i>
             </span>
             <div class="card-chips">
-              <span class="combo-chip" id="comboChip" hidden>Серия <b id="comboChipVal">×1.0</b></span>
-              <span class="tap-hint" id="tapHint">
-                <svg class="icon"><use href="#i-tap"/></svg>
-                <span id="tapHintText">Нажми на Хоси</span>
-              </span>
-              <button class="inspect-btn" id="inspectBtn" type="button" aria-label="Рассмотреть идола в полный рост">
+              <span class="combo-chip" id="comboChip" hidden>Серия <b id="comboChipVal">×1.00</b></span>
+              <button class="inspect-btn" id="inspectBtn" type="button" aria-label="Рассмотреть звезду в полный рост">
                 <svg class="icon"><use href="#i-expand"/></svg>
-                <span>Весь рост</span>
+                <span>Во весь рост</span>
               </button>
             </div>
           </div>
 
           <div class="card-bottom">
             <div class="look-copy">
-              <span class="look-kicker" id="lookKicker">Дебют</span>
-              <h1 class="look-name" id="lookName">Первый луч</h1>
-              <p class="look-desc" id="lookDesc">Белоснежный корсет, воздушная мини-юбка и сакура — первый выход на сцену, с которого всё началось.</p>
+              <span class="look-kicker" id="lookKicker">Акира · Дебют</span>
+              <h1 class="look-name" id="lookName">Неоновый дебют</h1>
+              <p class="look-desc" id="lookDesc">Спортивный топ, расстёгнутая бомбер-куртка и ультракороткие шорты — Акира зажигает ночную улицу с первого клика.</p>
             </div>
-            <span class="card-stamp" aria-hidden="true"><span id="cardStamp">HOSHI</span><br><i>✦</i></span>
+            <span class="card-stamp" aria-hidden="true"><span id="cardStamp">AKIRA</span><i>✦</i></span>
           </div>
+        </div>
+
+        <!-- Current star deck -->
+        <div class="star-deck" id="starDeck">
+          <div class="star-deck-head">
+            <div class="star-deck-title">
+              <span class="eyebrow">ТЕКУЩАЯ ЗВЕЗДА</span>
+              <strong id="starDeckName">Акира</strong>
+              <span class="star-deck-role" id="starDeckRole">Неоновая пантера</span>
+            </div>
+            <div class="star-deck-meta">
+              <span id="starDeckTheme">Неоновые улицы</span>
+              <span class="meta-dot">·</span>
+              <span id="starDeckMood">Дерзкая ухмылка</span>
+            </div>
+            <button class="text-btn star-all-btn" id="starGalleryBtn" type="button">Все образы <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="look-dots" id="lookDots" aria-label="Образы текущей звезды"><!-- built by app.js --></div>
         </div>
       </section>
 
       <!-- Control panel -->
-      <section class="panel" id="panel" aria-label="Пульт идола">
+      <section class="panel" id="panel" aria-label="Пульт звезды">
         <div class="panel-head">
           <div class="level-block">
             <span class="eyebrow">ТЕКУЩИЙ УРОВЕНЬ</span>
@@ -120,7 +126,7 @@
           </div>
         </div>
 
-        <div class="progress-block">
+        <div class="progress-block" id="progressBlock">
           <div class="progress-top">
             <span id="progressLabel">До 2 уровня</span>
             <b id="progressText">0 / 9</b>
@@ -129,7 +135,7 @@
             <div class="progress-fill" id="progressFill"></div>
             <span class="progress-star" id="progressStar" aria-hidden="true">✦</span>
           </div>
-          <div class="milestone-note" id="milestoneNote">До нового образа «Мятный бриз» — 9 уровней</div>
+          <div class="milestone-note" id="milestoneNote">До 2 уровня — 1 уровень</div>
         </div>
 
         <div class="wallet-block">
@@ -141,7 +147,7 @@
             </div>
           </div>
           <div class="mult-chips">
-            <span class="chip chip-look" id="lookMultChip">образ ×1.00</span>
+            <span class="chip chip-look" id="lookMultChip">образы ×1.00</span>
             <span class="chip chip-fever" id="feverChip" hidden>овация ×3</span>
           </div>
         </div>
@@ -171,8 +177,8 @@
           </button>
         </div>
 
-        <div class="combo-row" aria-hidden="true">
-          <span class="combo-name">Серия кликов</span>
+        <div class="combo-row" id="comboRow" aria-hidden="true">
+          <span class="combo-name">Серия</span>
           <div class="combo-track"><div class="combo-fill" id="comboFill"></div></div>
           <b id="comboText">×1.00</b>
         </div>
@@ -187,17 +193,18 @@
 
         <div class="journey">
           <div class="section-head">
-            <h2>Путь к звёздам</h2>
-            <span class="section-aside hide-sm">новый образ каждые 10 уровней</span>
+            <h2>Звёздный путь</h2>
+            <span class="section-aside">каждый уровень — новый образ · финал главы — за пазлом</span>
           </div>
-          <div class="timeline" id="timeline" aria-label="Образы звёзд"><!-- built by app.js --></div>
+          <div class="timeline" id="timeline" aria-label="Рубежи звёздного пути"><!-- built by app.js --></div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- Floating click effects -->
+  <!-- Floating effects -->
   <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
   <div class="toasts" id="toasts" aria-live="polite"></div>
 
   <!-- ───────────── Puzzle + reveal modal ───────────── -->
@@ -220,22 +227,22 @@
         </div>
         <div class="puzzle-copy-col">
           <span class="eyebrow" id="puzzleEyebrow">ЛЁГКИЙ ПАЗЛ · 2 × 2</span>
-          <h2 id="puzzleTitle">Собери новый образ</h2>
-          <p class="puzzle-lead" id="puzzleLead">Звезда уже примеряет новый образ. Две детали картинки перепутаны — поменяй их местами!</p>
+          <h2 id="puzzleTitle">Открой звёздные образы</h2>
+          <p class="puzzle-lead" id="puzzleLead">Звезда уже примеряет новые образы. Две детали картинки перепутаны — поменяй их местами!</p>
 
           <div class="look-teaser">
             <span class="teaser-icon"><svg class="icon"><use href="#i-spark"/></svg></span>
             <div>
               <small>НАГРАДА ЗА ПАЗЛ</small>
-              <strong id="puzzleReward">Образ «Мятный бриз»</strong>
-              <span>+25% к сиянию навсегда</span>
+              <strong id="puzzleReward">Финальный образ главы</strong>
+              <span id="puzzleBonus">Финал главы · 10/10</span>
             </div>
           </div>
 
           <ol class="puzzle-steps">
             <li><span>1</span> Нажми на любую деталь — она подсветится.</li>
             <li><span>2</span> Нажми на вторую — детали поменяются местами.</li>
-            <li><span>3</span> Собери картинку целиком и получи образ!</li>
+            <li><span>3</span> Собери картинку целиком и получи награду!</li>
           </ol>
 
           <div class="puzzle-actions">
@@ -244,7 +251,7 @@
             </button>
             <button class="btn ghost" id="puzzleLaterBtn" type="button">Позже</button>
           </div>
-          <p class="puzzle-note">Перепутаны всего две детали, так что решение всегда в одном обмене. «Позже» вернёт тебя к пазлу.</p>
+          <p class="puzzle-note">Всегда перепутаны только две детали — хватит одного обмена. «Позже» вернёт тебя к пазлу.</p>
         </div>
       </div>
 
@@ -252,21 +259,21 @@
         <div class="reveal-art">
           <div class="reveal-glow" aria-hidden="true"></div>
           <img id="revealImg" src="" alt="">
-          <span class="reveal-stamp" id="revealStamp">Образ 02 / 41</span>
+          <span class="reveal-stamp" id="revealStamp">Образ 01 / 100</span>
         </div>
         <div class="reveal-copy">
           <span class="eyebrow" id="revealEyebrow">ПАЗЛ СОБРАН · УРОВЕНЬ 10</span>
-          <span class="reveal-kicker" id="revealKicker">Летний образ</span>
-          <h2 id="revealName">Мятный бриз</h2>
-          <p id="revealDesc">Морская свежесть, шёлк и цветок гибискуса.</p>
+          <span class="reveal-kicker" id="revealKicker">Премиум-образ</span>
+          <h2 id="revealName">Неоновый дебют</h2>
+          <p id="revealDesc">Новые образы уже ждут на сцене.</p>
           <div class="reward-row">
-            <span class="reward-chip"><svg class="icon"><use href="#i-spark"/></svg> +25% к сиянию навсегда</span>
+            <span class="reward-chip" id="revealRewardChip"><svg class="icon"><use href="#i-spark"/></svg> +1 образ</span>
             <span class="reward-chip soft" id="revealLevelChip">Уровень 10 достигнут</span>
           </div>
           <button class="btn primary btn-wide" id="revealBtn" type="button">
             На сцену <svg class="icon"><use href="#i-arrow"/></svg>
           </button>
-          <p class="reveal-note" id="revealNote">Новый наряд уже ждёт на сцене!</p>
+          <p class="reveal-note" id="revealNote">Новый образ уже ждёт на сцене!</p>
         </div>
       </div>
     </div>
@@ -281,19 +288,19 @@
       <div class="viewer-art-wrap">
         <div class="viewer-art">
           <div class="viewer-glow" aria-hidden="true"></div>
-          <img id="lookViewerImg" src="assets/looks/look-1.webp" alt="Хоси в дебютном образе в полный рост">
-          <span class="viewer-char-pill" id="viewerCharPill">Хоси</span>
+          <img id="lookViewerImg" src="assets/looks/akira-01.webp" alt="Акира в дебютном образе в полный рост">
+          <span class="viewer-char-pill" id="viewerCharPill">Акира</span>
           <button class="viewer-nav prev" id="lookPrevBtn" type="button" aria-label="Предыдущий открытый образ">‹</button>
           <button class="viewer-nav next" id="lookNextBtn" type="button" aria-label="Следующий открытый образ">›</button>
         </div>
       </div>
       <div class="viewer-copy">
-        <span class="eyebrow" id="viewerEyebrow">ОБРАЗ 01 / 41 · ХОСИ</span>
+        <span class="eyebrow" id="viewerEyebrow">ОБРАЗ 01 / 100 · АКИРА</span>
         <span class="viewer-kicker" id="viewerKicker">Дебют</span>
-        <h2 id="viewerName">Первый луч</h2>
-        <p id="viewerDesc">Белоснежный корсет, воздушная мини-юбка и сакура — первый выход на сцену, с которого всё началось.</p>
+        <h2 id="viewerName">Неоновый дебют</h2>
+        <p id="viewerDesc">Белая бомбер-куртка с неоновым кантом, кроп-топ и карго — Акира зажигает ночную улицу с первого клика.</p>
         <div class="viewer-chips">
-          <span class="reward-chip soft" id="viewerRoleChip">Главная звезда</span>
+          <span class="reward-chip soft" id="viewerRoleChip">Неоновая пантера</span>
           <span class="reward-chip soft" id="viewerLevelChip">Уровень 1</span>
         </div>
         <button class="btn primary btn-wide" id="viewerApplyBtn" type="button" disabled>Уже на сцене</button>
@@ -305,20 +312,24 @@
   <!-- ───────────── Gallery modal ───────────── -->
   <div class="modal-backdrop" id="galleryModal" hidden>
     <div class="modal-card gallery-card" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
-      <button class="modal-x" id="galleryCloseBtn" type="button" aria-label="Закрыть гардероб">
+      <button class="modal-x" id="galleryCloseBtn" type="button" aria-label="Закрыть коллекцию">
         <svg class="icon"><use href="#i-close"/></svg>
       </button>
       <div class="gallery-head">
-        <div>
-          <span class="eyebrow">ГАРДЕРОБ ЗВЁЗД</span>
-          <h2 id="galleryTitle">Звёздная коллекция</h2>
+        <div class="gallery-head-copy">
+          <span class="eyebrow">КОЛЛЕКЦИЯ ЗВЁЗД</span>
+          <h2 id="galleryTitle">Сто образов сцены</h2>
+          <p id="gallerySub">Открыто 1 из 100 образов. Десять звёзд, у каждой — десять неповторимых историй.</p>
         </div>
-        <p id="gallerySub">Открыто 1 из 41 образа. Десять звёзд, у каждой из пяти новых — по шесть образов.</p>
+        <div class="gallery-progress" aria-hidden="true">
+          <div class="gallery-progress-track"><div class="gallery-progress-fill" id="galleryProgressFill"></div></div>
+          <span id="galleryProgressText">1 / 100</span>
+        </div>
       </div>
       <div class="gallery-filters" id="galleryFilters" role="tablist" aria-label="Фильтр по звёздам"><!-- built by app.js --></div>
       <div class="gallery-collection" id="galleryGrid"><!-- built by app.js --></div>
       <div class="gallery-foot">
-        <span>Прогресс сохраняется в этом браузере.</span>
+        <span>Прогресс сохраняется в этом браузере автоматически.</span>
         <button class="text-btn danger" id="resetBtn" type="button">
           <svg class="icon"><use href="#i-reset"/></svg> <span id="resetLabel">Сбросить прогресс</span>
         </button>
@@ -339,7 +350,7 @@
           <span class="how-num">01</span>
           <div class="how-icon"><svg class="icon"><use href="#i-mic"/></svg></div>
           <h3>Выступай</h3>
-          <p>Нажимай на идола или кнопку «Выступить!». Каждый клик приносит <b>сияние</b>, а быстрые клики усиливают серию.</p>
+          <p>Нажимай на звезду или кнопку «Выступить!». Каждый клик приносит <b>сияние</b>, а быстрые клики усиливают серию.</p>
         </div>
         <div class="how-step">
           <span class="how-num">02</span>
@@ -351,17 +362,15 @@
           <span class="how-num">03</span>
           <div class="how-icon"><svg class="icon"><use href="#i-puzzle"/></svg></div>
           <h3>Открывай образы</h3>
-          <p>На каждом 10-м уровне новый образ или новая звезда. Собери <b>очень лёгкий пазл 2×2</b> — и получишь образ навсегда вместе с бонусом <b>+25%</b>.</p>
+          <p>Каждый новый уровень открывает следующий образ звезды. На каждом 10-м уровне собери <b>лёгкий пазл 2×2</b> — он откроет <b>финальный образ главы</b>. Десять глав, десять звёзд и 100 образов!</p>
         </div>
       </div>
       <div class="how-foot">
-        <span class="how-tip"><kbd>Пробел</kbd> тоже вызывает идола на сцену. Нажми «Весь рост» на сцене, чтобы рассмотреть персонажа целиком. Всего 41 образ и 10 звёзд: пять новых звёзд по шесть образов. Финал — на 100 уровне.</span>
+        <span class="how-tip"><kbd>Пробел</kbd> тоже вызывает звезду на сцену. Нажми «Во весь рост», чтобы рассмотреть образ. В коллекции <b>10 звёзд по 10 образов</b>, а гранд-финал ждёт на 100 уровне.</span>
         <button class="btn primary" id="howOkBtn" type="button">Всё ясно!</button>
       </div>
     </div>
   </div>
-
-  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
   <!-- SVG icon sprite -->
   <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
@@ -377,18 +386,17 @@
       <symbol id="i-spot" viewBox="0 0 24 24"><path d="M4 6.2h9.5a3.5 3.5 0 0 1 3.2 4.9l-1.6 3.5H8.4L6.7 11H4a2 2 0 0 1 0-4.8z" fill="currentColor"/><path d="M11.6 14.2l-1.4 4.4M14.8 14.2l2 4.2M8.2 16.4l-2.5 2.1M16.6 11l4.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
       <symbol id="i-auto" viewBox="0 0 24 24"><path d="M12 3.2v17M4.8 7.2l14.4 9.6M19.2 7.2L4.8 16.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="3.2" r="1.6" fill="currentColor"/><circle cx="4.8" cy="7.2" r="1.6" fill="currentColor"/><circle cx="19.2" cy="7.2" r="1.6" fill="currentColor"/><circle cx="4.8" cy="16.8" r="1.6" fill="currentColor"/><circle cx="19.2" cy="16.8" r="1.6" fill="currentColor"/></symbol>
       <symbol id="i-club" viewBox="0 0 24 24"><path d="M12 20.6S3.6 15.7 3.6 9.4A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.4 2.7c0 6.3-8.4 11.2-8.4 11.2z" fill="currentColor"/></symbol>
-      <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9.2 11.5V5.7a1.8 1.8 0 0 1 3.6 0v4.6l.2-.1a1.7 1.7 0 0 1 3.2.9v.4a1.7 1.7 0 0 1 3 1.1v2.8c0 3.4-2.4 5.8-5.8 5.8h-1.7c-2 0-3.4-.7-4.5-2.3l-3-4.3a1.7 1.7 0 0 1 2.6-2.1l1.4 1.5" fill="currentColor"/><path d="M8.3 8.3a4.4 4.4 0 0 1 1.3-3.1M5.2 6.2a7.7 7.7 0 0 1 2.3-4.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
       <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M4 4h7v3.2a1.8 1.8 0 1 0 3.6 0V4H20v7h-3.2a1.8 1.8 0 1 0 0 3.6H20V20h-7v-3.2a1.8 1.8 0 1 0-3.6 0V20H4v-6.4h3.2a1.8 1.8 0 1 0 0-3.6H4V4z" fill="currentColor"/></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
       <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.4 4.4L19 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.6S3.6 15.7 3.6 9.4A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.4 2.7c0 6.3-8.4 11.2-8.4 11.2z" fill="currentColor"/></symbol>
       <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4.2h4.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </defs>
   </svg>
 
+  <script src="assets/js/collection.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>
