@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>HOSHI DREAM — звёздная клик-игра</title>
-  <meta name="description" content="HOSHI DREAM — яркая клик-игра о десяти звёздах сцены: собирай 100 образов, прокачивай шоу, зажигай овации и открывай новые истории.">
+  <meta name="description" content="HOSHI DREAM — яркая клик-игра о десяти новых звёздах сцены: собирай 100 образов, прокачивай шоу, зажигай овации и открывай новые истории.">
   <meta name="theme-color" content="#0b0d1f">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/looks/akira-01.webp" as="image" type="image/webp">
+  <link rel="preload" href="assets/looks/mina-01.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body data-char="akira" data-look="0">
+<body data-char="mina" data-look="0">
 
   <!-- ───────────── Starlight background ───────────── -->
   <div class="bg" id="bg" aria-hidden="true">
@@ -56,9 +56,9 @@
       <!-- Stage column -->
       <section class="stage-col" aria-label="Сцена звезды">
         <div class="stage-glow" aria-hidden="true"></div>
-        <div class="portrait-card" id="portraitCard" role="button" tabindex="0" aria-label="Акира на сцене. Нажми, чтобы выступить и получить сияние">
+        <div class="portrait-card" id="portraitCard" role="button" tabindex="0" aria-label="Мина на сцене. Нажми, чтобы выступить и получить сияние">
           <div class="portrait-imgs" id="portraitImgs">
-            <img class="portrait-img is-active" id="portraitA" src="assets/looks/akira-01.webp" alt="Акира в расстёгнутой белой бомбер-куртке, спортивном топе и коротких шортах на неоновой ночной улице, в полный рост" draggable="false" decoding="async" fetchpriority="high">
+            <img class="portrait-img is-active" id="portraitA" src="assets/looks/mina-01.webp" alt="Мина в фиолетовом платье с глубоким вырезом в лунной аптеке, в полный рост" draggable="false" decoding="async" fetchpriority="high">
             <img class="portrait-img" id="portraitB" alt="" aria-hidden="true" draggable="false" decoding="async">
           </div>
           <div class="portrait-shade" aria-hidden="true"></div>
@@ -79,11 +79,14 @@
 
           <div class="card-bottom">
             <div class="look-copy">
-              <span class="look-kicker" id="lookKicker">Акира · Дебют</span>
-              <h1 class="look-name" id="lookName">Неоновый дебют</h1>
-              <p class="look-desc" id="lookDesc">Спортивный топ, расстёгнутая бомбер-куртка и ультракороткие шорты — Акира зажигает ночную улицу с первого клика.</p>
+              <div class="look-meta">
+                <span class="look-kicker" id="lookKicker">Мина · Дебют</span>
+                <span class="intimacy-chip" id="lookIntimacy" data-tier="1">Лёгкий флирт</span>
+              </div>
+              <h1 class="look-name" id="lookName">Лунный эликсир</h1>
+              <p class="look-desc" id="lookDesc">Платье цвета ночной фиалки с глубоким вырезом и открытыми плечами — Мина смешивает первый эликсир при свете луны.</p>
             </div>
-            <span class="card-stamp" aria-hidden="true"><span id="cardStamp">AKIRA</span><i>✦</i></span>
+            <span class="card-stamp" aria-hidden="true"><span id="cardStamp">MINA</span><i>✦</i></span>
           </div>
         </div>
 
@@ -92,13 +95,13 @@
           <div class="star-deck-head">
             <div class="star-deck-title">
               <span class="eyebrow">ТЕКУЩАЯ ЗВЕЗДА</span>
-              <strong id="starDeckName">Акира</strong>
-              <span class="star-deck-role" id="starDeckRole">Неоновая пантера</span>
+              <strong id="starDeckName">Мина</strong>
+              <span class="star-deck-role" id="starDeckRole">Лунная алхимичка</span>
             </div>
             <div class="star-deck-meta">
-              <span id="starDeckTheme">Неоновые улицы</span>
+              <span id="starDeckTheme">Ночная аптека</span>
               <span class="meta-dot">·</span>
-              <span id="starDeckMood">Дерзкая ухмылка</span>
+              <span id="starDeckMood">Загадочная полуулыбка</span>
             </div>
             <button class="text-btn star-all-btn" id="starGalleryBtn" type="button">Все образы <span aria-hidden="true">→</span></button>
           </div>
@@ -264,7 +267,7 @@
         <div class="reveal-copy">
           <span class="eyebrow" id="revealEyebrow">ПАЗЛ СОБРАН · УРОВЕНЬ 10</span>
           <span class="reveal-kicker" id="revealKicker">Премиум-образ</span>
-          <h2 id="revealName">Неоновый дебют</h2>
+          <h2 id="revealName">Лунный эликсир</h2>
           <p id="revealDesc">Новые образы уже ждут на сцене.</p>
           <div class="reward-row">
             <span class="reward-chip" id="revealRewardChip"><svg class="icon"><use href="#i-spark"/></svg> +1 образ</span>
@@ -288,20 +291,21 @@
       <div class="viewer-art-wrap">
         <div class="viewer-art">
           <div class="viewer-glow" aria-hidden="true"></div>
-          <img id="lookViewerImg" src="assets/looks/akira-01.webp" alt="Акира в дебютном образе в полный рост">
-          <span class="viewer-char-pill" id="viewerCharPill">Акира</span>
+          <img id="lookViewerImg" src="assets/looks/mina-01.webp" alt="Мина в дебютном образе в полный рост">
+          <span class="viewer-char-pill" id="viewerCharPill">Мина</span>
           <button class="viewer-nav prev" id="lookPrevBtn" type="button" aria-label="Предыдущий открытый образ">‹</button>
           <button class="viewer-nav next" id="lookNextBtn" type="button" aria-label="Следующий открытый образ">›</button>
         </div>
       </div>
       <div class="viewer-copy">
-        <span class="eyebrow" id="viewerEyebrow">ОБРАЗ 01 / 100 · АКИРА</span>
-        <span class="viewer-kicker" id="viewerKicker">Дебют</span>
-        <h2 id="viewerName">Неоновый дебют</h2>
-        <p id="viewerDesc">Белая бомбер-куртка с неоновым кантом, кроп-топ и карго — Акира зажигает ночную улицу с первого клика.</p>
+        <span class="eyebrow" id="viewerEyebrow">ОБРАЗ 01 / 100 · МИНА</span>
+        <span class="viewer-kicker" id="viewerKicker">Мина · Дебют</span>
+        <h2 id="viewerName">Лунный эликсир</h2>
+        <p id="viewerDesc">Платье цвета ночной фиалки с глубоким вырезом и открытыми плечами — Мина смешивает первый эликсир при свете луны.</p>
         <div class="viewer-chips">
-          <span class="reward-chip soft" id="viewerRoleChip">Неоновая пантера</span>
+          <span class="reward-chip soft" id="viewerRoleChip">Лунная алхимичка</span>
           <span class="reward-chip soft" id="viewerLevelChip">Уровень 1</span>
+          <span class="reward-chip soft intimacy-viewer" id="viewerIntimacyChip" data-tier="1">Лёгкий флирт</span>
         </div>
         <button class="btn primary btn-wide" id="viewerApplyBtn" type="button" disabled>Уже на сцене</button>
         <p class="viewer-hint" id="viewerHint">Листай стрелками или клавишами ← →, чтобы рассмотреть другие открытые образы.</p>
@@ -362,11 +366,11 @@
           <span class="how-num">03</span>
           <div class="how-icon"><svg class="icon"><use href="#i-puzzle"/></svg></div>
           <h3>Открывай образы</h3>
-          <p>Каждый новый уровень открывает следующий образ звезды. На каждом 10-м уровне собери <b>лёгкий пазл 2×2</b> — он откроет <b>финальный образ главы</b>. Десять глав, десять звёзд и 100 образов!</p>
+          <p>Каждый новый уровень открывает следующий образ звезды. <b>Каждые 3 уровня</b> образ становится всё более интимным и откровенным! На каждом 10-м уровне собери <b>лёгкий пазл 2×2</b> — он откроет <b>финальный образ главы</b>. Десять новых звёзд и 100 образов!</p>
         </div>
       </div>
       <div class="how-foot">
-        <span class="how-tip"><kbd>Пробел</kbd> тоже вызывает звезду на сцену. Нажми «Во весь рост», чтобы рассмотреть образ. В коллекции <b>10 звёзд по 10 образов</b>, а гранд-финал ждёт на 100 уровне.</span>
+        <span class="how-tip"><kbd>Пробел</kbd> тоже вызывает звезду на сцену. Нажми «Во весь рост», чтобы рассмотреть образ. В коллекции <b>10 новых звёзд по 10 образов</b>: каждые 3 уровня наряд становится интимнее, а гранд-финал ждёт на 100 уровне.</span>
         <button class="btn primary" id="howOkBtn" type="button">Всё ясно!</button>
       </div>
     </div>
