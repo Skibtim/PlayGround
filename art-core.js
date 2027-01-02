@@ -125,7 +125,7 @@ export function bodySvg(c, ctx) {
 
   // Голова и уши
   s += `<ellipse cx="141" cy="103" rx="5.5" ry="8.5" fill="${SK}"/><ellipse cx="219" cy="103" rx="5.5" ry="8.5" fill="${SK}"/>`;
-  const head = `M142 94 C142 63 158 47 180 47 C202 47 218 63 218 94 C218 117 208 136 192 145 C185 149 175 149 168 145 C152 136 142 117 142 94 Z`;
+  const head = `M143 92 C143 60 159 44 180 44 C201 44 217 60 217 92 C217 111 209 128 195 141 C189 147 185 150 180 150 C175 150 171 147 165 141 C151 128 143 111 143 92 Z`;
   s += `<path d="${head}" fill="${SK}"/>`;
   s += `<path d="M148 118 Q153 132 168 142" fill="none" stroke="${c.skinShade}" stroke-width="2" opacity=".2" stroke-linecap="round"/>`;
   s += `<path d="M190 54 Q206 62 212 82" fill="none" stroke="#fff" stroke-width="3.5" opacity=".16" stroke-linecap="round"/>`;
@@ -164,233 +164,311 @@ export function armD(c, sg, y1 = 184, y2 = 350) {
   return curve(pts);
 }
 
-// ---------- ЛИЦО ----------
+// ---------- ЛИЦО (аниме) ----------
 export function faceSvg(c, ctx) {
-  const ex = c.face.expr, lip = c.lips, lipDark = c.lips;
+  const ex = c.face?.expr || 'smile';
+  const line = '#22131f';
+  const browCol = c.brow || '#2b1a30';
   let s = '';
-  const line = '#2a1622';
-  const browCol = c.hair === '#d9d0e8' || c.hair === '#b9b4d6' ? '#867c9a' : '#2a1a20';
 
-  // Тени для выразительных образов
-  if (ex === 'bold' || ex === 'regal' || ex === 'wink') {
-    s += `<path d="M151 98 Q162 89 173 97 Q162 93 151 98ZM209 98 Q198 89 187 97 Q198 93 209 98Z" fill="${ex === 'regal' ? '#f0b53d' : lip}" opacity=".5"/>`;
-  }
-  if (ex === 'melancholy') {
-    s += `<path d="M151 98 Q162 88 173 97 Q162 100 151 98ZM209 98 Q198 88 187 97 Q198 100 209 98Z" fill="#5b2a6e" opacity=".55"/>`;
-  }
+  // Мягкие аниме-тени под подбородком и у висков
+  s += `<path d="M166 141 Q180 148 194 141" fill="none" stroke="${c.skinShade}" stroke-width="2" opacity=".28" stroke-linecap="round"/>`;
+
+  // ---------- Глаза ----------
+  const eyeWhite = (cx, cy = 105) => `<path d="M${cx - 12.5} ${cy} C${cx - 12} ${cy - 11} ${cx - 5} ${cy - 15} ${cx} ${cy - 15} C${cx + 5} ${cy - 15} ${cx + 12} ${cy - 11} ${cx + 12.5} ${cy} C${cx + 10} ${cy + 10} ${cx + 5} ${cy + 14} ${cx} ${cy + 14} C${cx - 5} ${cy + 14} ${cx - 10} ${cy + 10} ${cx - 12.5} ${cy} Z" fill="#fffdfb"/>`;
+
+  const iris = (cx, cy = 105, r = 8.8) =>
+    `<circle cx="${cx}" cy="${cy + 0.4}" r="${r}" fill="${c.eyes}"/>` +
+    `<path d="M${cx - r + 1.6} ${cy + r * 0.25} A${r - 1.4} ${r - 1.4} 0 0 0 ${cx + r - 1.6} ${cy + r * 0.25} Q${cx} ${cy + r * 1.1} ${cx - r + 1.6} ${cy + r * 0.25} Z" fill="#fff" opacity=".28"/>` +
+    `<circle cx="${cx}" cy="${cy + 0.2}" r="${n(r * 0.34)}" fill="#1b1022"/>` +
+    `<circle cx="${cx - r * 0.36}" cy="${cy - r * 0.34}" r="${n(r * 0.3)}" fill="#fff"/>` +
+    `<circle cx="${cx + r * 0.38}" cy="${cy + r * 0.34}" r="${n(r * 0.15)}" fill="#fff" opacity=".9"/>`;
+
+  const lashTop = (cx, cy = 105, lift = 0) => {
+    const sg = cx > 180 ? 1 : -1;
+    return `<path d="M${cx - sg * 13.5} ${cy - 3} C${cx - sg * 10} ${cy - 14 - lift} ${cx - sg * 2} ${cy - 17 - lift} ${cx + sg * 3} ${cy - 16 - lift} C${cx + sg * 9} ${cy - 14 - lift} ${cx + sg * 12.5} ${cy - 9} ${cx + sg * 13} ${cy - 4}" fill="none" stroke="${line}" stroke-width="3.5" stroke-linecap="round"/>` +
+      `<path d="M${cx + sg * 13} ${cy - 5} L${cx + sg * 17.5} ${cy - 9 - lift * 0.4} L${cx + sg * 12.4} ${cy - 9}" fill="${line}"/>` +
+      `<path d="M${cx - sg * 8} ${cy - 14 - lift} L${cx - sg * 9.5} ${cy - 18 - lift} M${cx - sg * 3} ${cy - 16 - lift} L${cx - sg * 3} ${cy - 20 - lift}" stroke="${line}" stroke-width="1.5" stroke-linecap="round"/>` +
+      `<path d="M${cx - sg * 10} ${cy + 11} Q${cx} ${cy + 15.5} ${cx + sg * 10.5} ${cy + 10.5}" fill="none" stroke="${line}" stroke-width="1.2" opacity=".45" stroke-linecap="round"/>`;
+  };
+
+  const openEye = (cx, o = {}) => {
+    const cy = 105 + (o.dy || 0);
+    const sg = cx > 180 ? 1 : -1;
+    const lx = o.lookX ?? 0, ly = o.lookY ?? 0;
+    return eyeWhite(cx, cy) + iris(cx + lx, cy + ly, o.r || 8.8) +
+      (o.sparkle ? `<path d="M${cx + lx + 1} ${cy + ly - 6} l1.4 3.2 l3.2 1.4 l-3.2 1.4 l-1.4 3.2 l-1.4 -3.2 l-3.2 -1.4 l3.2 -1.4 Z" fill="#fff"/>` : '') +
+      lashTop(cx, cy) +
+      (o.lid ? `<path d="M${cx - 13} ${cy - 3} Q${cx} ${cy - 10} ${cx + 13} ${cy - 3} L${cx + 13} ${cy - 16} L${cx - 13} ${cy - 16} Z" fill="${c.skin}"/>` : '');
+  };
+
+  // Полуприкрытые глаза (cool / smirk / pout)
+  const halfEye = (cx, o = {}) => {
+    const cy = 108 + (o.dy || 0);
+    const lx = o.lookX ?? 0;
+    return `<path d="M${cx - 12.5} ${cy - 1} Q${cx} ${cy - 9} ${cx + 12.5} ${cy - 1} Q${cx + 9} ${cy + 8} ${cx} ${cy + 9} Q${cx - 9} ${cy + 8} ${cx - 12.5} ${cy - 1} Z" fill="#fffdfb"/>` +
+      `<circle cx="${cx + lx}" cy="${cy}" r="7.3" fill="${c.eyes}"/>` +
+      `<path d="M${cx + lx - 6} ${cy + 1.5} Q${cx + lx} ${cy + 7.5} ${cx + lx + 6} ${cy + 1.5} Z" fill="#fff" opacity=".3"/>` +
+      `<circle cx="${cx + lx}" cy="${cy}" r="3.1" fill="#1b1022"/>` +
+      `<circle cx="${cx + lx - 2.5}" cy="${cy - 2.4}" r="2" fill="#fff"/>` +
+      `<path d="M${cx - 14} ${cy - 1} Q${cx} ${cy - 10} ${cx + 14} ${cy - 1}" fill="none" stroke="${line}" stroke-width="3.5" stroke-linecap="round"/>` +
+      `<path d="M${cx + (cx > 180 ? 14 : -14)} ${cy - 2} l${cx > 180 ? 4 : -4} -4" stroke="${line}" stroke-width="2.6" stroke-linecap="round"/>`;
+  };
+
+  const closedHit = (cx) =>
+    `<path d="M${cx - 12} 107 Q${cx} 95 ${cx + 12} 107" fill="none" stroke="${line}" stroke-width="3.4" stroke-linecap="round"/>` +
+    `<path d="M${cx + (cx > 180 ? 12 : -12)} 107 l${cx > 180 ? 4 : -4} -3" stroke="${line}" stroke-width="2.4" stroke-linecap="round"/>`;
+
+  const closedCalm = (cx) =>
+    `<path d="M${cx - 11} 104 Q${cx} 111 ${cx + 11} 104" fill="none" stroke="${line}" stroke-width="3.1" stroke-linecap="round"/>` +
+    `<path d="M${cx + (cx > 180 ? 11 : -11)} 104.5 l${cx > 180 ? 3 : -3} 2.4" stroke="${line}" stroke-width="2" stroke-linecap="round"/>`;
 
   // Брови
-  const brows = {
-    sharp: ['M152 86 Q161 81 170 83', 'M208 82 Q199 78 190 82'],
-    arched: ['M151 87 Q159 78 170 84', 'M209 87 Q201 78 190 84'],
-    soft: ['M153 87 Q161 83 170 86', 'M207 87 Q199 83 190 86'],
-    straight: ['M152 84 L171 84', 'M208 84 L189 84'],
-    bold: ['M151 88 L171 81', 'M209 88 L189 81'],
-    worried: ['M152 81 Q161 84 170 88', 'M208 81 Q199 84 190 88']
+  const brow = (cx, mood = 'soft') => {
+    const sg = cx > 180 ? 1 : -1;
+    let d;
+    if (mood === 'angry') d = `M${cx - sg * 11} ${86 + 1} Q${cx} ${88} ${cx + sg * 11} ${85}`;
+    else if (mood === 'worried') d = `M${cx - sg * 11} ${89} Q${cx} ${84} ${cx + sg * 11} ${87}`;
+    else if (mood === 'raised') d = `M${cx - sg * 11} ${86} Q${cx} ${80} ${cx + sg * 11} ${85}`;
+    else if (mood === 'flat') d = `M${cx - sg * 11} ${86} L${cx + sg * 11} ${86}`;
+    else d = `M${cx - sg * 11} ${87} Q${cx} ${82} ${cx + sg * 11} ${86}`;
+    return `<path d="${d}" fill="none" stroke="${browCol}" stroke-width="2.6" stroke-linecap="round"/>`;
   };
-  const b = brows[c.face.brow] || brows.soft;
-  s += `<path d="${b[0]}" fill="none" stroke="${browCol}" stroke-width="2.9" stroke-linecap="round"/><path d="${b[1]}" fill="none" stroke="${browCol}" stroke-width="2.9" stroke-linecap="round"/>`;
 
-  const openEye = (x, ry = 5, iris = 4.2, wing = true, lookDown = false) => {
-    const y = 102 + (lookDown ? 1.5 : 0);
-    const ix = x + (lookDown ? 0.4 : 0), iy = y + 0.3;
-    return `<ellipse cx="${x}" cy="${y}" rx="7.4" ry="${n(ry)}" fill="#fffaf7"/>` +
-      `<circle cx="${ix}" cy="${iy}" r="${iris}" fill="${c.eyes}"/>` +
-      `<circle cx="${ix}" cy="${iy}" r="${n(iris * 0.52)}" fill="#1e1017"/>` +
-      `<circle cx="${ix - 1.5}" cy="${iy - 1.6}" r="1.25" fill="#fff" opacity=".95"/>` +
-      `<path d="M${x - 8} ${y - 1.5} Q${x} ${y - 8.5} ${x + 8} ${y - 2}${wing ? ` L${x + (x < 180 ? 10 : -10)} ${y - 4}` : ''}" fill="none" stroke="${line}" stroke-width="2.6" stroke-linecap="round"/>` +
-      `<path d="M${x - 5} ${y + ry - 0.5} Q${x} ${y + ry + 1.5} ${x + 5} ${y + ry - 0.5}" fill="none" stroke="${line}" stroke-width="1" opacity=".4"/>`;
-  };
-  const closedEye = (x, up = true) => `<path d="M${x - 8} ${up ? 103 : 100} Q${x} ${up ? 94.5 : 107} ${x + 8} ${up ? 103 : 100}" fill="none" stroke="${line}" stroke-width="2.8" stroke-linecap="round"/>` +
-    `<path d="M${x + (x < 180 ? -7 : 7)} ${up ? 102.5 : 100.5} l${x < 180 ? -3 : 3} ${up ? 3 : 2}" stroke="${line}" stroke-width="1.6" stroke-linecap="round"/>`;
-  const halfEye = (x, drop = 0) => `<path d="M${x - 8} ${101} Q${x} ${97 + drop} ${x + 8} ${101} Q${x} ${108 + drop} ${x - 8} ${101} Z" fill="#fffaf7"/>` +
-    `<circle cx="${x}" cy="${102 + drop}" r="3.7" fill="${c.eyes}"/><circle cx="${x}" cy="${102 + drop}" r="1.9" fill="#1e1017"/><circle cx="${x - 1.3}" cy="${100.6 + drop}" r="1.1" fill="#fff"/>` +
-    `<path d="M${x - 9} ${100.5 + drop * 0.3} Q${x} ${94.5 + drop} ${x + 9} ${99.5}" fill="none" stroke="${line}" stroke-width="2.8" stroke-linecap="round"/>`;
+  // Глаза и брови по выражению
+  let brows = [brow(160, 'soft'), brow(200, 'soft')];
+  let eyes = openEye(160) + openEye(200);
+  let mouth = '';
+  let extra = '';
+  let blushK = 0.3;
 
   switch (ex) {
-    case 'smirk':
-      s += openEye(163, 5.2, 4.2, true) + openEye(197, 4.2, 4, true);
-      // Приподнятая бровь справа
-      s += `<path d="M189 78 Q199 74 208 79" fill="none" stroke="${browCol}" stroke-width="2.9" stroke-linecap="round"/>`;
-      break;
-    case 'joy':
-      s += closedEye(163) + closedEye(197);
-      s += `<path d="M154 108 l-3 2M206 108 l3 2" stroke="${line}" stroke-width="1.6" stroke-linecap="round"/>`;
-      break;
-    case 'calm':
-      s += openEye(163, 4.2, 3.8, false) + openEye(197, 4.2, 3.8, false);
-      s += `<path d="M152 101 Q163 96 174 100M208 101 Q197 96 186 100" fill="none" stroke="${line}" stroke-width="1.6" opacity=".7"/>`;
-      break;
-    case 'dreamy':
-      s += halfEye(163, 0.6) + halfEye(197, 0.6);
-      s += `<path d="M150 108 l-2 2M210 108 l2 2" stroke="${line}" stroke-width="1.4" stroke-linecap="round"/>`;
-      break;
-    case 'bold':
-      s += openEye(163, 5.4, 4.3, true) + openEye(197, 5.4, 4.3, true);
-      break;
-    case 'cool':
-      s += openEye(163, 3.6, 3.7, false) + openEye(197, 3.6, 3.7, false);
-      s += `<path d="M152 102 L173 99M208 102 L187 99" stroke="${line}" stroke-width="1.8" stroke-linecap="round"/>`;
-      break;
-    case 'regal':
-      s += openEye(163, 4.4, 4.1, true) + openEye(197, 4.4, 4.1, true);
-      s += `<path d="M153 98 Q163 93 174 97M207 98 Q197 93 186 97" fill="none" stroke="${line}" stroke-width="2" stroke-linecap="round"/>`;
-      break;
     case 'wink':
-      s += openEye(163, 5.2, 4.3, true) + closedEye(197);
+      eyes = openEye(160, { sparkle: true }) + closedHit(200);
+      brows = [brow(160, 'soft'), brow(200, 'raised')];
+      mouth = `<path d="M166 130 Q180 140 194 129" fill="none" stroke="${c.lips}" stroke-width="3" stroke-linecap="round"/><path d="M172 136 Q180 142 188 136" fill="${c.lips}" opacity=".35"/>`;
+      blushK = 0.4;
       break;
     case 'grin':
-      s += openEye(163, 5.4, 4.2, true) + openEye(197, 5.4, 4.2, true);
+      eyes = openEye(160, { sparkle: true }) + openEye(200, { sparkle: true });
+      brows = [brow(160, 'raised'), brow(200, 'raised')];
+      mouth = `<path d="M163 128 Q180 136 197 127 Q192 147 180 148 Q168 147 163 128 Z" fill="#4a1224" stroke="${c.lips}" stroke-width="2"/>` +
+        `<path d="M167 130 Q180 136 193 129 L189 134 Q180 138 171 134 Z" fill="#fffaf7"/>` +
+        `<path d="M172 143 Q180 148 188 142 Q183 138 180 141 Q177 138 172 143 Z" fill="#e2687e"/>` +
+        `<path d="M174 129 L176 136 L179 130 Z" fill="#fffaf7"/>`;
+      blushK = 0.45;
       break;
-    case 'melancholy':
-      s += halfEye(163, 1.2) + halfEye(197, 1.2);
-      s += `<circle cx="163" cy="111" r="1.2" fill="${line}" opacity=".5"/>`;
+    case 'smile':
+      eyes = openEye(160) + openEye(200);
+      mouth = `<path d="M167 130 Q180 141 193 129" fill="none" stroke="${c.lips}" stroke-width="3.1" stroke-linecap="round"/>` +
+        `<path d="M171 136 Q180 144 189 136" fill="${c.lips}" opacity=".32"/>` +
+        `<path d="M183 136 Q185 138 184 140" fill="none" stroke="${c.lips}" stroke-width="1.2" opacity=".5" stroke-linecap="round"/>`;
       break;
-    default:
-      s += openEye(163) + openEye(197);
-  }
-
-  // Нос
-  s += `<path d="M178 106 C176 113 175 118 180 119.5 C183 119.8 185 118 186 116" fill="none" stroke="${c.skinShade}" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>`;
-  s += `<circle cx="177.5" cy="120" r="1" fill="${c.skinShade}" opacity=".6"/>`;
-  if (c.details.noseRing) s += `<circle cx="186" cy="120" r="2.8" fill="none" stroke="#cfd3e8" stroke-width="1.6"/>`;
-  if (c.details.beautyMark) s += `<circle cx="196" cy="121" r="1.5" fill="#3a1e1c" opacity=".8"/>`;
-
-  // Губы
-  const dark = lipDark;
-  const light = '#ffffff';
-  switch (c.face.lips) {
-    case 'grin': case 'grinRed':
-      s += `<path d="M166 125 Q180 131 194 125 Q191 140 180 140.5 Q169 140 166 125 Z" fill="#401622"/>`;
-      s += `<path d="M168.5 126.5 Q180 131.5 191.5 126.5 L189.5 131 Q180 133.5 170.5 131 Z" fill="#fffaf7"/>`;
-      s += `<path d="M166 125 Q180 119.5 194 125 Q180 130 166 125 Z" fill="${dark}"/>`;
-      s += `<path d="M169 136 Q180 144 191 136 Q180 139.5 169 136 Z" fill="${dark}"/>`;
-      s += `<path d="M175 136.5 Q180 138 185 136.5" fill="none" stroke="${light}" stroke-width="1.1" opacity=".35" stroke-linecap="round"/>`;
+    case 'shy':
+      eyes = openEye(160, { lookX: 2.6, lookY: 1.6, dy: 1 }) + openEye(200, { lookX: 2.6, lookY: 1.6, dy: 1 });
+      brows = [brow(160, 'worried'), brow(200, 'worried')];
+      mouth = `<path d="M174 134 Q177 137 180 134 Q183 137 186 134" fill="none" stroke="${c.lips}" stroke-width="2.6" stroke-linecap="round"/>`;
+      blushK = 0.75;
+      extra = `<path d="M148 120 l4 -3 M152 124 l4 -3 M156 127 l4 -3 M208 120 l-4 -3 M204 124 l-4 -3 M200 127 l-4 -3" stroke="${c.blush}" stroke-width="2" opacity=".7" stroke-linecap="round"/>`;
+      break;
+    case 'cool':
+      eyes = halfEye(160) + halfEye(200);
+      brows = [brow(160, 'flat'), brow(200, 'flat')];
+      mouth = `<path d="M171 134 Q180 136 190 132" fill="none" stroke="${c.lips}" stroke-width="2.8" stroke-linecap="round"/>`;
+      blushK = 0.12;
       break;
     case 'smirk':
-      s += `<path d="M167 128 Q179 131 194 123 Q186 135 175 134.5 Q170 134 167 128 Z" fill="${dark}"/>`;
-      s += `<path d="M168 127.5 Q180 126 193 123" fill="none" stroke="${dark}" stroke-width="2.2" stroke-linecap="round"/>`;
-      s += `<path d="M177 131.5 Q182 132 187 129.5" fill="none" stroke="${light}" stroke-width="1.2" opacity=".3" stroke-linecap="round"/>`;
+      eyes = openEye(160, { lookX: -1.2 }) + halfEye(200, { lookX: 1.5 });
+      brows = [brow(160, 'flat'), brow(200, 'raised')];
+      mouth = `<path d="M168 133 Q179 139 193 127" fill="none" stroke="${c.lips}" stroke-width="3" stroke-linecap="round"/><path d="M168 132 Q176 136 180 134" fill="${c.lips}" opacity=".4"/>`;
+      blushK = 0.2;
       break;
-    case 'soft':
-      s += `<path d="M170 127 Q180 121.5 190 127 Q180 134.5 170 127 Z" fill="${dark}"/>`;
-      s += `<path d="M172 127 Q180 129 188 127" fill="none" stroke="#401622" stroke-width="1" opacity=".45"/>`;
-      s += `<path d="M176 130 Q180 131.5 184 130" fill="none" stroke="${light}" stroke-width="1.2" opacity=".32" stroke-linecap="round"/>`;
+    case 'pout':
+      eyes = halfEye(160, { lookX: -1 }) + halfEye(200, { lookX: 1 });
+      brows = [brow(160, 'worried'), brow(200, 'worried')];
+      mouth = `<path d="M173 135 Q177 130 180 134 Q183 130 187 135 Q184 142 180 141 Q176 142 173 135 Z" fill="${c.lips}" opacity=".9"/>` +
+        `<path d="M176 136 Q180 138 184 136" fill="none" stroke="#fff" stroke-width="1.2" opacity=".4" stroke-linecap="round"/>`;
+      blushK = 0.5;
       break;
-    case 'neutral':
-      s += `<path d="M170 126.5 Q175 124.5 180 126.5 Q185 124.5 190 126.5 Q185 131 180 131 Q175 131 170 126.5 Z" fill="${dark}"/>`;
-      s += `<path d="M171 128 Q180 134 189 128 Q180 131 171 128 Z" fill="${dark}"/>`;
+    case 'star':
+      eyes = openEye(160, { sparkle: true, r: 9.3 }) + openEye(200, { sparkle: true, r: 9.3 });
+      brows = [brow(160, 'raised'), brow(200, 'raised')];
+      mouth = `<path d="M169 129 Q180 135 191 128 Q187 143 180 144 Q173 143 169 129 Z" fill="#4a1224" stroke="${c.lips}" stroke-width="2"/><path d="M173 132 Q180 135 187 131 L185 135 Q180 137 175 135 Z" fill="#fffaf7"/><path d="M175 139 Q180 143 185 138 Z" fill="#e2687e"/>`;
+      blushK = 0.55;
       break;
-    case 'full': case 'pout': default:
-      s += `<path d="M166 126 Q173 119.5 180 124 Q187 119.5 194 126 Q187 130 180 128.8 Q173 130 166 126 Z" fill="${dark}"/>`;
-      s += `<path d="M168 127.5 Q180 132.5 192 127.5 Q188 139 180 139.5 Q172 139 168 127.5 Z" fill="${dark}"/>`;
-      s += `<path d="M173 127.6 Q180 130 187 127.6" fill="none" stroke="#401622" stroke-width="1" opacity=".5"/>`;
-      s += `<path d="M174.5 134.5 Q180 137.5 185.5 134.5" fill="none" stroke="${light}" stroke-width="1.5" opacity=".36" stroke-linecap="round"/>`;
+    case 'tongue':
+      eyes = openEye(160, { sparkle: true }) + closedHit(200);
+      brows = [brow(160, 'raised'), brow(200, 'raised')];
+      mouth = `<path d="M166 129 Q180 139 194 128 Q190 141 180 142 Q170 141 166 129 Z" fill="#4a1224" stroke="${c.lips}" stroke-width="2"/>` +
+        `<path d="M166 129 Q180 134 194 128 L190 133 Q180 137 170 133 Z" fill="#fffaf7"/>` +
+        `<path d="M177 138 Q180 136 187 140 Q189 149 183 151 Q176 152 175 145 Z" fill="#e2687e" stroke="#b73a55" stroke-width="1"/>` +
+        `<path d="M180 140 L180 148" stroke="#b73a55" stroke-width="1" opacity=".6"/>`;
+      blushK = 0.4;
+      break;
+    case 'calm':
+      eyes = closedCalm(160) + closedCalm(200);
+      brows = [brow(160, 'soft'), brow(200, 'soft')];
+      mouth = `<path d="M170 131 Q180 139 190 131" fill="none" stroke="${c.lips}" stroke-width="2.8" stroke-linecap="round"/>`;
+      blushK = 0.38;
+      break;
+    case 'cold':
+      eyes = halfEye(160, { lookX: -1.6 }) + halfEye(200, { lookX: -1.6 });
+      brows = [brow(160, 'angry'), brow(200, 'angry')];
+      mouth = `<path d="M171 134 L190 134" fill="none" stroke="${c.lips}" stroke-width="2.8" stroke-linecap="round"/>`;
+      blushK = 0.08;
+      break;
+    default:
+      break;
   }
+  s += brows[0] + brows[1] + eyes;
+
+  // Румянец
+  s += `<ellipse cx="153" cy="121" rx="11" ry="5.4" fill="${c.blush}" opacity="${blushK}"/><ellipse cx="207" cy="121" rx="11" ry="5.4" fill="${c.blush}" opacity="${blushK}"/>` + extra;
+
+  // Нос — маленькая аниме-чёрточка
+  s += `<path d="M179.5 119 Q181.5 120.5 179.5 122" fill="none" stroke="${c.skinShade}" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>`;
+  if (c.details?.noseRing) s += `<circle cx="184" cy="121" r="2.8" fill="none" stroke="#d7dbea" stroke-width="1.5"/>`;
+  if (c.details?.beautyMark) s += `<circle cx="196" cy="123" r="1.6" fill="#3a1e1c" opacity=".8"/>`;
+  if (c.details?.freckles) {
+    const pts = [[158, 116], [163, 119], [154, 120], [198, 116], [193, 119], [202, 120], [173, 119], [187, 119]];
+    s += pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r=".95" fill="${c.skinShade}" opacity=".55"/>`).join('');
+  }
+
+  // Губы / рот
+  if (mouth) s += mouth;
+  else s += `<path d="M169 131 Q180 140 191 130" fill="none" stroke="${c.lips}" stroke-width="3" stroke-linecap="round"/>`;
   return s;
 }
 
-// ---------- ВОЛОСЫ (сзади) ----------
+// ---------- ВОЛОСЫ (сзади, аниме) ----------
 export function hairBack(c, ctx) {
-  const hg = ctx.hairG, hi = c.hairHi;
+  const hg = ctx.hairG, hi = c.hairHi, h2 = c.hair2;
+  const hl = (d, w = 5, op = .42) => `<path d="${d}" fill="none" stroke="${hi}" stroke-width="${w}" opacity="${op}" stroke-linecap="round"/>`;
   switch (c.hairStyle) {
-    case 'bob':
-      return `<path d="M126 96 C122 58 148 34 180 34 C214 34 238 60 234 100 L238 140 C236 154 222 158 216 146 L216 122 L144 122 L144 146 C138 158 124 154 122 140 Z" fill="${hg}"/>` +
-        `<path d="M136 54 Q160 40 190 42" fill="none" stroke="${hi}" stroke-width="4" opacity=".45" stroke-linecap="round"/>`;
-    case 'afro':
-      return `<g fill="${hg}"><circle cx="180" cy="76" r="66"/><circle cx="128" cy="96" r="39"/><circle cx="232" cy="96" r="39"/><circle cx="148" cy="48" r="35"/><circle cx="212" cy="48" r="35"/><circle cx="128" cy="126" r="27"/><circle cx="232" cy="126" r="27"/></g>` +
-        Array.from({ length: 16 }, (_, i) => {
-          const a = i * 2.399, r = 42 + (i % 4) * 9, x = 180 + Math.cos(a) * r * 1.02, y = 82 + Math.sin(a) * r * 0.9;
-          return `<path d="M${n(x - 5)} ${n(y)} q5 -6 10 0M${n(x)} ${n(y - 4)} q4 5 0 9" fill="none" stroke="${i % 2 ? hi : c.hair2}" stroke-width="2.2" opacity=".55" stroke-linecap="round"/>`;
-        }).join('');
-    case 'hime':
-      return `<path d="M128 88 C126 54 150 34 180 34 C212 34 234 56 232 90 L235 336 C229 356 210 360 198 348 L162 348 C150 360 131 356 125 336 Z" fill="${hg}"/>` +
-        `<path d="M142 76 C138 160 136 250 140 338M218 76 C222 160 224 250 220 338" fill="none" stroke="${hi}" stroke-width="5" opacity=".35" stroke-linecap="round"/>` +
-        `<path d="M156 60 C152 140 152 230 156 320M204 60 C208 140 208 230 204 320" fill="none" stroke="${c.hair2}" stroke-width="3" opacity=".7"/>`;
-    case 'wavy':
-      return `<path d="M128 94 C124 56 150 34 180 34 C212 34 238 58 233 96 C240 124 222 146 232 170 C242 196 222 220 232 248 C240 276 222 302 228 332 C214 348 196 340 190 322 L170 322 C164 340 146 348 132 332 C138 302 120 276 128 248 C138 220 118 196 128 170 C138 146 120 124 128 94 Z" fill="${hg}"/>` +
-        `<path d="M137 116 C128 146 144 166 137 194 C130 222 148 244 142 270 C136 296 150 314 146 334M223 116 C232 146 216 166 223 194 C230 222 212 244 218 270 C224 296 210 314 214 334" fill="none" stroke="${hi}" stroke-width="4.5" opacity=".5" stroke-linecap="round"/>` +
-        `<path d="M156 48 C170 40 190 40 202 48" fill="none" stroke="${hi}" stroke-width="6" opacity=".45" stroke-linecap="round"/>`;
-    case 'waves':
-      return `<path d="M126 92 C122 56 148 34 180 34 C214 34 240 58 234 94 C246 124 232 152 242 186 C252 216 232 242 236 272 C220 296 198 286 190 272 L170 272 C160 288 140 296 124 272 C128 242 108 216 118 186 C128 152 114 124 126 92 Z" fill="${hg}"/>` +
-        `<path d="M134 118 C122 150 140 174 132 202 C124 230 142 250 136 274M226 118 C238 150 220 174 228 202 C236 230 218 250 224 274" fill="none" stroke="${hi}" stroke-width="5" opacity=".5" stroke-linecap="round"/>` +
-        `<path d="M148 48 C166 38 194 38 212 48" fill="none" stroke="${hi}" stroke-width="6" opacity=".4" stroke-linecap="round"/>`;
-    case 'victory':
-      return `<path d="M126 96 C122 58 148 36 180 36 C212 36 238 58 234 96 C246 134 234 178 236 210 C226 232 206 232 198 214 L162 214 C154 232 134 232 124 210 C126 178 114 134 126 96 Z" fill="${hg}"/>` +
-        `<path d="M136 162 Q128 190 138 214M224 162 Q232 190 222 214" fill="none" stroke="${hi}" stroke-width="4.5" opacity=".5" stroke-linecap="round"/>`;
-    case 'pixie':
-      return `<path d="M138 92 C136 56 154 38 182 36 C212 34 234 56 228 98 L221 130 C214 120 214 110 214 100 L146 100 C144 114 142 122 135 130 Z" fill="${hg}"/>` +
-        `<path d="M158 56 Q188 44 214 64" fill="none" stroke="${hi}" stroke-width="5" opacity=".6" stroke-linecap="round"/>`;
-    case 'braids':
-      return `<circle cx="180" cy="40" r="33" fill="${hg}"/><path d="M122 88 C118 56 146 32 180 32 C214 32 242 56 238 88 L230 130 C218 138 206 132 204 120 L156 120 C154 132 142 138 130 130 Z" fill="${hg}"/>` +
-        `<path d="M160 28 Q180 48 200 28M146 44 Q168 62 190 42" fill="none" stroke="${hi}" stroke-width="3.5" opacity=".5" stroke-linecap="round"/>`;
-    case 'ponytail':
-      return `<path d="M136 94 C134 56 156 38 180 38 C204 38 224 56 226 94 L222 118 L138 118 Z" fill="${hg}"/>` +
-        `<path d="M204 42 C238 28 264 62 256 102 C250 134 248 172 234 208 C226 226 208 216 214 196 C224 162 224 126 230 100 C234 78 224 64 204 58 Z" fill="${hg}"/>` +
-        `<path d="M232 64 C250 88 244 128 234 158 C228 180 224 194 224 206" fill="none" stroke="${hi}" stroke-width="5" opacity=".55" stroke-linecap="round"/>`;
-    case 'goth':
-      return `<path d="M126 90 C124 54 150 34 180 34 C212 34 236 56 234 90 L238 382 C230 398 206 402 194 388 L166 388 C154 402 130 398 122 382 Z" fill="${hg}"/>` +
-        `<path d="M128 330 C150 342 210 342 234 330 L238 382 C230 398 206 402 194 388 L166 388 C154 402 130 398 122 382 Z" fill="${hi}" opacity=".33"/>` +
-        `<path d="M142 74 C138 160 138 280 142 378M218 74 C222 160 222 280 218 378" fill="none" stroke="${hi}" stroke-width="4" opacity=".38" stroke-linecap="round"/>`;
+    case 'twintails':
+      return `<path d="M128 92 C124 52 150 28 180 28 C210 28 236 52 232 92 L234 128 L126 128 Z" fill="${hg}"/>` +
+        `<path d="M130 78 C92 74 70 118 76 172 C80 218 92 268 104 298 C110 314 128 312 130 292 C126 250 116 210 122 170 C126 142 138 114 152 100 Z" fill="${hg}"/>` +
+        `<path d="M230 78 C268 74 290 118 284 172 C280 218 268 268 256 298 C250 314 232 312 230 292 C234 250 244 210 238 170 C234 142 222 114 208 100 Z" fill="${hg}"/>` +
+        hl('M116 104 C94 138 98 202 112 262', 5, .38) + hl('M244 104 C266 138 262 202 248 262', 5, .38) +
+        `<path d="M104 318 C96 348 108 372 126 378 C120 358 124 336 132 314 Z" fill="${hg}"/>` +
+        `<path d="M256 318 C264 348 252 372 234 378 C240 358 236 336 228 314 Z" fill="${hg}"/>`;
+    case 'himeLong':
+      return `<path d="M124 92 C122 50 150 28 180 28 C210 28 238 50 236 92 L244 398 C238 424 212 436 196 420 L164 420 C148 436 122 424 116 398 Z" fill="${hg}"/>` +
+        `<path d="M116 398 C112 418 118 434 130 440 C126 424 128 410 132 394 Z" fill="${hg}"/>` +
+        `<path d="M244 398 C248 418 242 434 230 440 C234 424 232 410 228 394 Z" fill="${hg}"/>` +
+        hl('M136 86 C130 180 130 310 136 412', 6, .3) + hl('M224 86 C230 180 230 310 224 412', 6, .3) +
+        hl('M152 140 C148 230 150 330 154 408', 3.5, .25) + hl('M208 140 C212 230 210 330 206 408', 3.5, .25);
+    case 'bobBuns':
+      return `<g fill="${hg}"><circle cx="146" cy="36" r="25"/><circle cx="214" cy="36" r="25"/></g>` +
+        `<circle cx="146" cy="36" r="25" fill="none" stroke="${h2}" stroke-width="2" opacity=".35"/><circle cx="214" cy="36" r="25" fill="none" stroke="${h2}" stroke-width="2" opacity=".35"/>` +
+        `<path d="M146 28 C136 32 134 42 140 48 M214 28 C224 32 226 42 220 48" fill="none" stroke="${hi}" stroke-width="3.4" opacity=".6" stroke-linecap="round"/>` +
+        `<path d="M128 94 C124 56 150 40 180 40 C210 40 236 56 232 94 L242 146 C244 166 228 176 216 162 L212 132 L148 132 L144 162 C132 176 116 166 118 146 Z" fill="${hg}"/>` +
+        hl('M138 84 C128 108 128 132 124 148', 4.5, .36) + hl('M222 84 C232 108 232 132 236 148', 4.5, .36);
+    case 'drillTwin':
+      return `<path d="M126 90 C124 50 150 28 180 28 C210 28 236 50 234 90 L240 356 C230 372 204 372 192 356 L168 356 C156 372 130 372 120 356 Z" fill="${hg}"/>` +
+        `<g fill="${hg}"><ellipse cx="116" cy="168" rx="26" ry="30"/><ellipse cx="108" cy="216" rx="24" ry="28"/><ellipse cx="112" cy="262" rx="21" ry="26"/><ellipse cx="104" cy="304" rx="17" ry="22"/><ellipse cx="108" cy="338" rx="11" ry="16"/></g>` +
+        `<g fill="${hg}"><ellipse cx="244" cy="168" rx="26" ry="30"/><ellipse cx="252" cy="216" rx="24" ry="28"/><ellipse cx="248" cy="262" rx="21" ry="26"/><ellipse cx="256" cy="304" rx="17" ry="22"/><ellipse cx="252" cy="338" rx="11" ry="16"/></g>` +
+        `<g fill="none" stroke="${hi}" stroke-width="3.4" opacity=".5" stroke-linecap="round"><path d="M98 160 Q116 150 132 166"/><path d="M90 210 Q108 200 126 216"/><path d="M94 256 Q110 246 128 260"/><path d="M90 298 Q104 290 118 302"/>` +
+        `<path d="M262 160 Q244 150 228 166"/><path d="M270 210 Q252 200 234 216"/><path d="M266 256 Q250 246 232 260"/><path d="M270 298 Q256 290 242 302"/></g>` +
+        hl('M138 80 C132 160 132 260 136 348', 5, .28) + hl('M222 80 C228 160 228 260 224 348', 5, .28);
+    case 'mermaidWave':
+      return `<path d="M126 92 C122 50 150 28 180 28 C210 28 238 50 234 92 C248 124 230 156 246 190 C260 222 236 250 250 286 C262 318 238 344 246 380 C250 408 226 426 208 414 C196 430 164 430 152 414 C134 426 110 408 114 380 C122 344 98 318 110 286 C124 250 100 222 114 190 C130 156 112 124 126 92 Z" fill="${hg}"/>` +
+        hl('M132 120 C118 156 140 184 126 216 C112 248 138 272 124 304 C112 334 136 356 128 388', 5.5, .42) +
+        hl('M228 120 C242 156 220 184 234 216 C248 248 222 272 236 304 C248 334 224 356 232 388', 5.5, .42) +
+        hl('M150 60 C168 48 196 48 214 60', 6, .4);
+    case 'gyaruPony':
+      return `<path d="M126 94 C122 50 150 28 180 28 C210 28 236 50 232 94 L234 126 L126 126 Z" fill="${hg}"/>` +
+        `<path d="M206 38 C244 20 286 48 294 96 C302 146 290 184 302 226 C312 264 288 300 270 322 C254 342 232 332 238 306 C248 268 262 232 254 194 C246 156 232 118 210 88 Z" fill="${hg}"/>` +
+        `<path d="M272 336 C264 366 240 382 220 378 C236 364 244 346 250 324 Z" fill="${hg}"/>` +
+        hl('M238 56 C270 76 278 122 276 166 C274 208 286 250 268 294', 6, .48) +
+        hl('M196 44 C214 34 232 34 246 42', 6, .35);
+    case 'straightLong':
+      return `<path d="M126 92 C122 50 150 28 180 28 C210 28 238 50 234 92 L240 428 C236 448 218 452 206 440 L154 440 C142 452 124 448 120 428 Z" fill="${hg}"/>` +
+        `<path d="M120 428 C114 448 124 462 138 464 C134 448 136 436 140 424 Z" fill="${hg}"/><path d="M240 428 C246 448 236 462 222 464 C226 448 224 436 220 424 Z" fill="${hg}"/>` +
+        hl('M138 80 C132 180 132 330 138 436', 5.5, .34) + hl('M222 80 C228 180 228 330 222 436', 5.5, .34) +
+        `<path d="M176 30 C174 12 196 8 198 24 C192 20 186 25 186 34 Z" fill="${hg}"/>`;
+    case 'spikyShort':
+      return `<path d="M126 80 L112 58 L134 58 L136 32 L156 46 L174 22 L190 46 L212 28 L216 54 L240 52 L228 82 L238 118 L226 140 L218 112 L142 112 L134 140 L122 118 Z" fill="${hg}"/>` +
+        `<path d="M134 64 L146 48 L152 70 L166 40 L176 66 L188 44 L198 68 L214 48 L216 72 L230 64 L226 92 L136 92 Z" fill="${h2}" opacity=".55"/>` +
+        hl('M150 52 L162 42 L168 60', 4, .5) + hl('M196 48 L206 42 L212 58', 4, .5);
+    case 'sakuraLong':
+      return `<path d="M126 92 C122 50 150 28 180 28 C210 28 238 50 234 92 C242 140 232 196 240 250 C248 304 232 358 238 404 C214 428 184 428 180 428 C176 428 146 428 122 404 C128 358 112 304 120 250 C128 196 118 140 126 92 Z" fill="${hg}"/>` +
+        `<path d="M122 404 C118 424 128 440 142 446 C136 430 138 416 144 402 Z" fill="${hg}"/><path d="M238 404 C242 424 232 440 218 446 C224 430 222 416 216 402 Z" fill="${hg}"/>` +
+        hl('M136 108 C130 190 138 280 132 380', 5.5, .36) + hl('M224 108 C230 190 222 280 228 380', 5.5, .36) +
+        `<path d="M140 70 C154 56 170 54 180 76 C170 94 148 94 136 82 Z" fill="${hg}"/><circle cx="144" cy="76" r="6" fill="${c.accent}"/><circle cx="144" cy="76" r="2.4" fill="#fff" opacity=".7"/>`;
+    case 'cyberBob':
+      return `<path d="M128 92 C124 52 150 28 180 28 C210 28 236 52 232 92 L234 132 L126 132 Z" fill="${hg}"/>` +
+        `<path d="M226 78 C252 96 262 146 256 196 C252 232 238 258 226 272 C218 258 226 232 230 202 C236 164 232 122 216 98 Z" fill="${hg}"/>` +
+        `<path d="M134 88 L112 120 L132 122 L126 150 L148 130 Z" fill="${hg}"/>` +
+        hl('M236 112 C248 142 248 190 238 238', 4, .4);
     default:
       return '';
   }
 }
 
-// ---------- ВОЛОСЫ (спереди) ----------
+// ---------- ВОЛОСЫ (спереди, аниме) ----------
 export function hairFront(c, ctx) {
-  const hg = ctx.hairG, hi = c.hairHi;
+  const hg = ctx.hairG, hi = c.hairHi, h2 = c.hair2;
+  const hl = (d, w = 5, op = .45) => `<path d="${d}" fill="none" stroke="${hi}" stroke-width="${w}" opacity="${op}" stroke-linecap="round"/>`;
   switch (c.hairStyle) {
-    case 'bob':
-      return `<path d="M137 98 C139 60 158 42 184 42 C208 42 224 56 225 82 C212 70 195 70 180 79 C167 87 160 99 158 114 L158 136 C152 148 141 146 137 136 C133 122 134 108 137 98 Z" fill="${hg}"/>` +
-        `<path d="M195 48 C212 56 223 70 225 84 C216 74 204 69 192 68 C197 60 198 54 195 48 Z" fill="${hi}" opacity=".75"/>` +
-        `<path d="M223 84 C228 104 228 126 224 144 C218 134 218 112 219 92 Z" fill="${hg}"/>` +
-        `<path d="M150 66 Q170 48 194 50" fill="none" stroke="${hi}" stroke-width="4" opacity=".45" stroke-linecap="round"/>`;
-    case 'afro':
-      return `<path d="M144 88 C146 60 162 48 180 48 C200 48 214 62 216 88 C206 73 194 67 180 67 C166 67 154 73 144 88 Z" fill="${hg}"/>` +
-        `<path d="M142 90 Q134 94 136 104M218 90 Q226 94 224 104" fill="none" stroke="${c.hair}" stroke-width="3.5" stroke-linecap="round"/>` +
-        `<path d="M152 66 Q166 52 186 52" fill="none" stroke="${hi}" stroke-width="4" opacity=".55" stroke-linecap="round"/>`;
-    case 'hime':
-      return `<path d="M134 96 C132 58 154 38 180 38 C206 38 228 58 226 96 L226 170 C220 174 214 170 212 158 L210 96 L206 88 L154 88 L150 96 L150 158 C148 170 142 174 136 170 Z" fill="${hg}"/>` +
-        `<path d="M156 62 Q180 50 204 62" fill="none" stroke="${hi}" stroke-width="4.5" opacity=".5" stroke-linecap="round"/>` +
-        `<path d="M147 100 L147 156M213 100 L213 156" fill="none" stroke="${hi}" stroke-width="2.5" opacity=".35"/>`;
-    case 'wavy':
-      return `<path d="M180 48 C160 48 142 64 138 92 C134 116 142 136 132 164 C146 160 152 140 152 120 C152 104 156 90 166 80 C172 74 178 66 180 58 Z" fill="${hg}"/>` +
-        `<path d="M180 48 C200 48 218 64 222 92 C226 116 218 136 228 164 C214 160 208 140 208 120 C208 104 204 90 194 80 C188 74 182 66 180 58 Z" fill="${hg}"/>` +
-        `<path d="M180 48 L180 62" stroke="${c.hair2}" stroke-width="2.5" stroke-linecap="round"/>` +
-        `<circle cx="136" cy="148" r="3" fill="${GOLD}"/><circle cx="134" cy="162" r="3" fill="${GOLD}"/><circle cx="133" cy="176" r="3" fill="${GOLD}"/>` +
-        `<path d="M160 62 Q168 52 178 50M200 62 Q192 52 182 50" fill="none" stroke="${hi}" stroke-width="4" opacity=".55" stroke-linecap="round"/>`;
-    case 'waves':
-      return `<path d="M138 94 C138 58 158 38 184 38 C208 38 224 58 225 88 C212 72 193 68 175 78 C161 86 152 100 150 118 C148 132 146 144 137 150 C131 132 133 110 138 94 Z" fill="${hg}"/>` +
-        `<path d="M180 84 C166 92 158 106 156 126 C150 118 150 102 156 90 Z" fill="${hg}"/>` +
-        `<path d="M168 50 Q192 42 212 62" fill="none" stroke="${hi}" stroke-width="5" opacity=".55" stroke-linecap="round"/>`;
-    case 'victory':
-      return `<path d="M138 96 C138 62 158 44 180 44 C202 44 222 62 222 96 C212 78 200 70 188 72 C176 68 160 74 150 88 Z" fill="${hg}"/>` +
-        `<path d="M142 66 C140 42 164 31 180 46 C164 46 150 55 147 74 Z" fill="${hg}"/><path d="M218 66 C220 42 196 31 180 46 C196 46 210 55 213 74 Z" fill="${hg}"/>` +
-        `<path d="M148 58 Q156 42 172 45M212 58 Q204 42 188 45" fill="none" stroke="${hi}" stroke-width="3.5" opacity=".7" stroke-linecap="round"/>` +
-        `<path d="M158 84 Q168 72 180 76" fill="none" stroke="${hi}" stroke-width="4" opacity=".45" stroke-linecap="round"/>`;
-    case 'pixie':
-      return `<path d="M142 100 C140 62 158 38 188 36 C214 36 228 54 226 80 C222 68 214 60 202 60 C190 64 180 78 170 90 C160 100 148 102 142 100 Z" fill="${hg}"/>` +
-        `<path d="M142 102 L146 118M147 104 L152 120M153 103 L158 116" stroke="${c.hair2}" stroke-width="2.2" opacity=".65" stroke-linecap="round"/>` +
-        `<path d="M168 52 Q194 42 216 62" fill="none" stroke="${hi}" stroke-width="6" opacity=".65" stroke-linecap="round"/>`;
-    case 'braids':
-      return `<path d="M138 92 C140 56 160 40 180 40 C200 40 220 56 222 92" fill="none" stroke="${c.hair}" stroke-width="13" stroke-linecap="round"/>` +
-        Array.from({ length: 10 }, (_, i) => {
-          const a = Math.PI + i * Math.PI / 9, x = 180 + Math.cos(a) * 42, y = 82 + Math.sin(a) * 36;
-          return `<path d="M${n(x - 4)} ${n(y + 3)} L${n(x + 4)} ${n(y - 3)}" stroke="${hi}" stroke-width="2.2" opacity=".7" stroke-linecap="round"/>`;
-        }).join('') +
-        `<path d="M148 108 Q152 122 149 136M212 108 Q208 122 211 136" fill="none" stroke="${c.hair}" stroke-width="5" stroke-linecap="round"/>` +
-        `<circle cx="149" cy="138" r="2.6" fill="${GOLD}"/><circle cx="211" cy="138" r="2.6" fill="${GOLD}"/>`;
-    case 'ponytail':
-      return `<path d="M138 92 C140 58 160 42 184 42 C204 42 222 56 224 84 C214 70 198 64 180 66 C164 68 152 80 148 96 C146 108 144 116 138 122 Z" fill="${hg}"/>` +
-        `<path d="M150 70 Q168 52 192 54" fill="none" stroke="${hi}" stroke-width="4.5" opacity=".5" stroke-linecap="round"/>` +
-        `<circle cx="216" cy="48" r="5.5" fill="${c.accent}" stroke="#17131a" stroke-width="1.5"/>` +
-        `<path d="M149 104 Q144 108 146 115M154 108 Q150 113 153 118" fill="none" stroke="${c.hair}" stroke-width="2.4" stroke-linecap="round"/>`;
-    case 'goth':
-      return `<path d="M134 96 C132 58 154 38 180 38 C206 38 228 58 226 96 L228 204 C220 208 212 202 210 190 L210 96 L212 86 C200 90 190 90 180 88 C170 90 160 90 148 86 L150 96 L150 190 C148 202 140 208 132 204 Z" fill="${hg}"/>` +
-        `<path d="M160 64 Q180 52 200 64" fill="none" stroke="${hi}" stroke-width="4.5" opacity=".55" stroke-linecap="round"/>` +
-        `<path d="M146 100 L146 190M214 100 L214 190" fill="none" stroke="${hi}" stroke-width="2.4" opacity=".3"/>` +
-        `<path d="M196 92 Q206 100 210 114" fill="none" stroke="${hi}" stroke-width="3" opacity=".55" stroke-linecap="round"/>`;
+    case 'twintails':
+      return `<path d="M136 96 C132 56 156 34 180 34 C204 34 228 56 224 96 C220 80 208 72 196 76 C188 86 184 96 182 104 C176 90 166 82 156 86 C148 94 142 104 138 110 Z" fill="${hg}"/>` +
+        `<path d="M134 88 C128 108 128 130 134 148 C142 146 146 128 146 106 Z" fill="${hg}"/>` +
+        `<path d="M226 88 C232 108 232 130 226 148 C218 146 214 128 214 106 Z" fill="${hg}"/>` +
+        `<circle cx="134" cy="88" r="7" fill="${c.accent}"/><circle cx="226" cy="88" r="7" fill="${c.accent}"/>` +
+        `<circle cx="134" cy="88" r="2.6" fill="#fff" opacity=".65"/><circle cx="226" cy="88" r="2.6" fill="#fff" opacity=".65"/>` +
+        hl('M148 64 C160 48 180 44 198 50', 5.5, .5) + hl('M192 78 C188 88 185 96 183 102', 3, .35);
+    case 'himeLong':
+      return `<path d="M136 90 C134 54 156 34 180 34 C204 34 226 54 224 90 Q212 80 202 86 Q192 78 180 86 Q168 78 158 86 Q148 80 136 90 Z" fill="${hg}"/>` +
+        `<path d="M136 84 C128 122 128 176 134 216 L146 214 C142 176 142 124 150 92 Z" fill="${hg}"/>` +
+        `<path d="M224 84 C232 122 232 176 226 216 L214 214 C218 176 218 124 210 92 Z" fill="${hg}"/>` +
+        hl('M148 66 C162 48 186 46 204 58', 5.5, .5);
+    case 'bobBuns':
+      return `<path d="M138 94 C136 58 156 40 182 40 C206 40 224 54 226 80 C216 68 204 66 194 70 C186 80 180 92 178 102 C172 88 160 82 151 88 C146 96 144 106 142 112 Z" fill="${hg}"/>` +
+        `<path d="M138 86 C128 104 128 128 136 148 C144 142 148 118 148 100 Z" fill="${hg}"/>` +
+        `<path d="M226 84 C236 104 236 128 226 148 C218 142 214 118 214 100 Z" fill="${hg}"/>` +
+        `<path d="M148 34 C142 44 142 52 148 58 M212 34 C218 44 218 52 212 58" fill="none" stroke="${hi}" stroke-width="3" opacity=".55" stroke-linecap="round"/>` +
+        hl('M152 62 C166 48 188 46 204 58', 5, .45);
+    case 'drillTwin':
+      return `<path d="M136 94 C134 56 156 34 180 34 C204 34 226 56 224 94 C218 82 212 76 204 80 C198 90 194 100 192 108 C186 94 178 86 170 90 C164 98 158 100 152 88 C146 94 142 104 138 112 Z" fill="${hg}"/>` +
+        `<path d="M134 86 C124 118 124 156 132 190 L146 186 C142 154 144 122 152 96 Z" fill="${hg}"/>` +
+        `<path d="M226 86 C236 118 236 156 228 190 L214 186 C218 154 216 122 208 96 Z" fill="${hg}"/>` +
+        hl('M152 62 C168 46 196 48 212 66', 5, .45);
+    case 'mermaidWave':
+      return `<path d="M136 94 C132 58 154 34 182 34 C206 34 226 56 225 86 C216 72 200 66 184 72 C174 80 168 94 166 110 C158 102 148 104 142 116 Z" fill="${hg}"/>` +
+        `<path d="M138 82 C126 112 136 140 126 168 C142 164 148 136 150 112 Z" fill="${hg}"/>` +
+        `<path d="M222 80 C234 112 224 144 232 176 C216 170 210 136 208 108 Z" fill="${hg}"/>` +
+        hl('M160 58 C178 42 204 46 218 62', 5.5, .48);
+    case 'gyaruPony':
+      return `<path d="M134 94 C132 54 156 32 184 32 C208 32 228 54 226 88 C218 72 204 64 190 68 C180 76 172 88 168 102 C162 88 152 82 144 90 C140 98 138 106 136 112 Z" fill="${hg}"/>` +
+        `<path d="M140 70 C124 64 116 48 124 34 C132 46 138 52 150 54 Z" fill="${hg}"/>` +
+        `<path d="M146 62 C162 46 190 42 210 54" fill="none" stroke="${hi}" stroke-width="7" opacity=".55" stroke-linecap="round"/>` +
+        `<path d="M140 84 C130 106 128 132 134 156 C142 150 148 124 150 100 Z" fill="${hg}"/>` +
+        `<path d="M224 84 C234 108 236 136 228 162 C220 152 216 124 214 100 Z" fill="${hg}"/>` +
+        `<circle cx="216" cy="34" r="7" fill="${c.accent}"/>`;
+    case 'straightLong':
+      return `<path d="M137 92 C135 54 157 34 180 34 C203 34 225 54 223 92 C218 78 208 70 198 74 C190 84 184 96 180 110 C176 96 170 84 162 76 C152 72 142 80 137 92 Z" fill="${hg}"/>` +
+        `<path d="M136 86 C126 124 126 184 134 236 L146 234 C140 184 142 126 152 96 Z" fill="${hg}"/>` +
+        `<path d="M224 86 C234 124 234 184 226 236 L214 234 C220 184 218 126 208 96 Z" fill="${hg}"/>` +
+        `<path d="M187 40 C190 20 210 16 212 32 C204 26 196 32 196 42 Z" fill="${hg}"/>` +
+        hl('M150 64 C166 48 190 46 206 58', 5.5, .5) +
+        `<path d="M214 70 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z" fill="${c.accent}"/>`;
+    case 'spikyShort':
+      return `<path d="M138 98 C134 60 156 36 186 36 C212 36 230 56 226 84 C220 70 210 64 198 64 C188 70 176 84 166 98 C160 92 152 90 146 96 Z" fill="${hg}"/>` +
+        `<path d="M140 92 L128 110 L144 106 L142 124 L154 108 Z" fill="${hg}"/>` +
+        `<path d="M188 74 L204 84 L196 92 L212 106 L190 100 Z" fill="${h2}" opacity=".7"/>` +
+        hl('M160 54 C178 42 202 46 216 62', 5.5, .55);
+    case 'sakuraLong':
+      return `<path d="M136 92 C134 56 156 34 184 34 C206 34 226 54 224 88 C216 72 204 68 194 74 C184 86 176 98 172 110 C166 94 158 84 150 88 C144 96 140 106 137 114 Z" fill="${hg}"/>` +
+        `<path d="M136 86 C126 114 130 146 138 172 L150 168 C144 142 144 116 152 96 Z" fill="${hg}"/>` +
+        `<path d="M224 84 C232 112 228 146 220 174 L208 168 C214 142 214 116 208 96 Z" fill="${hg}"/>` +
+        hl('M152 62 C170 46 198 48 214 64', 5.5, .48);
+    case 'cyberBob':
+      return `<path d="M136 94 C134 56 156 34 180 34 C204 34 226 56 224 90 C216 74 202 68 188 74 C176 84 164 94 156 102 C150 92 142 90 136 94 Z" fill="${hg}"/>` +
+        `<path d="M222 84 C234 104 234 134 224 162 C216 148 214 120 212 100 Z" fill="${hg}"/>` +
+        `<path d="M178 38 C180 16 200 12 204 28 C196 22 188 26 188 40 Z" fill="${hg}"/>` +
+        `<path d="M150 74 L194 66" stroke="${hi}" stroke-width="4" opacity=".6" stroke-linecap="round"/>` +
+        `<circle cx="132" cy="112" r="4.5" fill="${c.accent}"/>`;
     default:
       return '';
   }
